@@ -399,11 +399,6 @@ assert.match(maintainerRelease, /must not add a `\.mcp\.json`/);
 
 const readme = readFileSync(join(packageRoot, "README.md"), "utf8");
 assert.match(readme, /Installing a plugin and connecting an Unpitch account are separate steps/);
-assert.match(
-  readme,
-  /Connection verification pending/,
-  "README must retain the pending connection verification warning",
-);
 assert.doesNotMatch(
   readme,
   /live server does not\s+(?:>\s*)?support it yet/i,
@@ -412,9 +407,11 @@ assert.doesNotMatch(
 assert.match(readme, /Customize > Plugins/);
 assert.match(readme, /Add from a repository/);
 assert.match(readme, /select \*\*Sync\*\*/);
-assert.match(readme, /Plugins/);
-assert.match(readme, /Add a marketplace/);
-assert.match(readme, /https:\/\/github\.com\/unpitch\/unpitch-mcp/);
+const chatgptSetup = readme.split("## Connect Unpitch in ChatGPT")[1]?.split("\n## ")[0] ?? "";
+assert.match(chatgptSetup, /https:\/\/chatgpt\.com\/plugins\/plugin_[\w-]+/);
+assert.match(chatgptSetup, /Install plugin/);
+assert.match(chatgptSetup, /Try in chat/);
+assert.doesNotMatch(chatgptSetup, /Add a marketplace|github\.com/i);
 assert.match(readme, /Open \*\*Settings > Integrations\*\* in Unpitch/);
 assert.match(readme, /setup instructions and paste them into Claude Code/);
 assert.match(readme, /installs Unpitch from this\n\s+marketplace and prepares or reuses your existing connection/);
