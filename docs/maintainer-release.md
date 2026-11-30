@@ -6,7 +6,7 @@ supports Dynamic Client Registration for the hosted clients that will install it
 source can be published before that rollout with hosted sign-in clearly marked as unavailable.
 Schema validation alone does not prove sign-in works.
 
-## Current verification status — 14 October 2026
+## Verification during initial development — 14 October 2026
 
 Production discovery advertises Dynamic Client Registration. Claude Desktop sign-in completed
 through the GitHub marketplace, and the native connector exposes eleven MCP tools. A separate
@@ -89,9 +89,8 @@ Claude Code compatibility check additionally needs one client with the shipped s
 1. In Claude, follow **Customize > Plugins > Add > Add marketplace**, choose
    **Add from a repository**, paste the repository URL, select **Sync**, install **Unpitch**, and
    confirm the plugin is installed but the account is not represented as connected before OAuth.
-2. In ChatGPT Desktop, follow **Plugins > Add > Add a marketplace**, install **Unpitch**, and make the same
-   install-versus-connect check. Follow the prompts and supply the copied marketplace link when
-   ChatGPT requests it rather than assuming an unverified field label.
+2. In ChatGPT, open the [public Unpitch listing](https://chatgpt.com/plugins/plugin_asdk_app_6ad106d996588191b2a097c1891d859e),
+   select **Install plugin**, then **Try in chat**. Verify the prompt to connect the account.
 3. On each hosted client, connect Unpitch, choose one workspace, and call
    `get_workspace_context`. Record the client version and the workspace returned.
 4. Create a Document, update its exact revision, and force a stale-revision conflict to verify that

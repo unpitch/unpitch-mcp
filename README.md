@@ -9,10 +9,6 @@ Unpitch saves and evaluates the draft you choose. Your assistant revises it with
 Any evaluation that needs credits shows the quote and waits for your explicit approval before
 spending.
 
-> **Connection verification pending for the public ChatGPT listing.** A private ChatGPT Web test
-> completed Unpitch sign-in and returned the selected workspace. Public directory installation
-> will be checked separately.
-
 Installing a plugin and connecting an Unpitch account are separate steps. Both packages add the
 workflows; the hosted package also adds a connector definition, while Claude Code prepares or
 reuses its existing connection through the setup instructions. You still sign in to Unpitch and choose one workspace before the
@@ -32,21 +28,11 @@ assistant can use its tools.
 
 ## Connect Unpitch in ChatGPT
 
-If Unpitch is available in your [ChatGPT plugin directory](https://chatgpt.com/plugins), open its
-listing and follow the prompts to add it. In ChatGPT Desktop you can also use **Plugins > Add >
-Add a marketplace** if that option is available. Paste `https://github.com/unpitch/unpitch-mcp` into
-**Source**, leave **Path** blank, select **Create**, then add **Unpitch**.
-
-1. Follow ChatGPT's sign-in prompt. If you're already signed in to Unpitch, you may go straight to
-   workspace selection.
-2. Choose the Unpitch workspace ChatGPT may use, select **Approve**, then return to ChatGPT. The
-   connection stays tied to that workspace.
-3. Start a new chat with Unpitch and ask: “Show my Unpitch workspace and available credits.”
-   A successful `get_workspace_context` response confirms the connection without spending credits.
-
-If Unpitch is installed but the workspace check fails, open the plugin's **Settings**, find your
-Unpitch sign-in under **Connected accounts**, and select **Reconnect** from the account's actions
-menu if offered. Complete sign-in and workspace approval, then repeat the free workspace check.
+1. Open [Unpitch in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad106d996588191b2a097c1891d859e) and select **Install plugin**.
+2. Select **Try in chat**. If ChatGPT asks you to **Connect** or **Reconnect**, follow the prompt,
+   sign in to Unpitch, choose your workspace, and select **Approve**.
+3. Ask “Show my Unpitch workspace and available credits.” Seeing your workspace confirms the
+   connection. This check uses no credits.
 
 ## Add to Claude Code
 
