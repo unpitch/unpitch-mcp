@@ -1,6 +1,5 @@
 ---
 description: Save an exact outreach draft as a new typed Unpitch Document
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_documents, mcp__plugin_unpitch-hosted_unpitch__get_document, mcp__plugin_unpitch-hosted_unpitch__create_document
 ---
 
 Create one new Document from the exact draft I asked to save in $ARGUMENTS. A request only to

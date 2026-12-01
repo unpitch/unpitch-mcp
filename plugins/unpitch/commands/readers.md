@@ -1,6 +1,5 @@
 ---
 description: List the Personas you can simulate against before spending on a Simulation
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_personas
 ---
 
 Call `list_personas` and show me who could read my outreach: each Persona's name, role and whether

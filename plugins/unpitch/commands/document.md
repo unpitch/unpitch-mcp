@@ -1,6 +1,5 @@
 ---
 description: Read one saved Unpitch Document and its current revision
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_documents, mcp__plugin_unpitch-hosted_unpitch__get_document
 ---
 
 Read the Document I identify in $ARGUMENTS using `get_document` and its public short ID.

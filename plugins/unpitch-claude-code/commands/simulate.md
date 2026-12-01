@@ -17,4 +17,4 @@ Simulate how a Persona reacts to one of my Documents, using only the Unpitch too
    returned run short ID. Use user-facing names and never display internal principle IDs or
    principle numbers. Do not rewrite the Document unless I separately ask.
 
-Do not call any tool that is not in the list above.
+Use only the Unpitch tools named in these steps.

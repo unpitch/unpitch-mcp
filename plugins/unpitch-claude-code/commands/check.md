@@ -31,4 +31,4 @@ draft from this conversation or my open file as the source of truth. Do not rewr
    appear, and include the returned run short ID. Use user-facing finding names. Never display
    internal principle IDs or principle numbers.
 
-Do not revise the draft unless I ask. Do not call any tool that is not in the list above.
+Do not revise the draft unless I ask. Use only the Unpitch tools named in these steps.

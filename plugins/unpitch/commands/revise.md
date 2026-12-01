@@ -1,6 +1,5 @@
 ---
 description: Apply a requested change to an exact Unpitch Document revision
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_documents, mcp__plugin_unpitch-hosted_unpitch__get_document, mcp__plugin_unpitch-hosted_unpitch__update_document
 ---
 
 Update the Document I explicitly asked to change in $ARGUMENTS. Resolve its public short ID

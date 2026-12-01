@@ -45,7 +45,7 @@ function outputOf(result) {
   return `${result.stdout ?? ""}${result.stderr ?? ""}`;
 }
 
-function mutateAllowedTools(root, transform, command = "check.md", packageDirectory = "plugins/unpitch") {
+function mutateAllowedTools(root, transform, command = "check.md", packageDirectory = "plugins/unpitch-claude-code") {
   const path = join(root, packageDirectory, "commands", command);
   const text = readFileSync(path, "utf8");
   const next = text.replace(/^allowed-tools: (.+)$/m, (_line, declaration) => {
@@ -192,9 +192,23 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
+  "hosted command tries to preapprove an MCP tool",
+  (root) => mutateTextFile(join(root, "plugins/unpitch/commands/context.md"), (text) =>
+    text.replace("---\n", "---\nallowed-tools: mcp__plugin_unpitch-hosted_unpitch__get_workspace_context\n")),
+  /Hosted plugin must use normal tool permissions: commands\/context\.md/,
+);
+
+expectValidatorFailure(
+  "hosted skill tries to preapprove an MCP tool",
+  (root) => mutateTextFile(join(root, "plugins/unpitch/skills/unpitch-context/SKILL.md"), (text) =>
+    text.replace("---\n", "---\nallowed-tools: mcp__plugin_unpitch-hosted_unpitch__get_workspace_context\n")),
+  /Hosted plugin must use normal tool permissions: skills\/unpitch-context\/SKILL\.md/,
+);
+
+expectValidatorFailure(
   "read command gains write permissions",
   (root) => mutateAllowedTools(root, (tools) => [
-    ...tools, "mcp__plugin_unpitch-hosted_unpitch__update_document",
+    ...tools, "mcp__unpitch__update_document",
   ], "document.md"),
   /allowed-tools differ from the canonical/,
 );
@@ -202,7 +216,7 @@ expectValidatorFailure(
 expectValidatorFailure(
   "quote command gains spend permissions",
   (root) => mutateAllowedTools(root, (tools) => [
-    ...tools, "mcp__plugin_unpitch-hosted_unpitch__run_simulation",
+    ...tools, "mcp__unpitch__run_simulation",
   ], "quote.md"),
   /allowed-tools differ from the canonical/,
 );
@@ -210,10 +224,10 @@ expectValidatorFailure(
 expectValidatorFailure(
   "later wrong-prefix token",
   (root) => mutateAllowedTools(root, (tools) => {
-    tools[1] = tools[1].replace("mcp__plugin_unpitch-hosted_unpitch__", "mcp__unpitch__");
+    tools[1] = tools[1].replace("mcp__unpitch__", "mcp__other__");
     return tools;
   }),
-  /wrong hosted plugin prefix/,
+  /wrong manual prefix/,
 );
 
 expectValidatorFailure(
@@ -226,7 +240,7 @@ expectValidatorFailure(
   "extra token",
   (root) => mutateAllowedTools(root, (tools) => [
     ...tools,
-    "mcp__plugin_unpitch-hosted_unpitch__search_knowledge",
+    "mcp__unpitch__search_knowledge",
   ]),
   /allowed-tools differ from the canonical/,
 );
@@ -392,10 +406,10 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
-  "missing connection verification warning",
+  "missing Try in chat step",
   (root) => mutateTextFile(join(root, "README.md"), (text) =>
-    text.replace(/^>.*\n/gm, "")),
-  /README must retain the pending connection verification warning/,
+    text.replace("Try in chat", "Open chat")),
+  /Try in chat/,
 );
 
 expectValidatorFailure(
@@ -452,4 +466,4 @@ for (const pluginDirectory of ["unpitch", "unpitch-claude-code"]) {
   }
 }
 
-console.log("Package validator mutation tests passed (36 negative cases).");
+console.log("Package validator mutation tests passed.");

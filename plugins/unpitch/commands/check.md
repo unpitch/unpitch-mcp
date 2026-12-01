@@ -1,6 +1,5 @@
 ---
 description: Save the open draft as an Unpitch Document and run a Quality Check on it
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__get_workspace_context, mcp__plugin_unpitch-hosted_unpitch__list_documents, mcp__plugin_unpitch-hosted_unpitch__get_document, mcp__plugin_unpitch-hosted_unpitch__create_document, mcp__plugin_unpitch-hosted_unpitch__update_document, mcp__plugin_unpitch-hosted_unpitch__run_quality_check, mcp__plugin_unpitch-hosted_unpitch__get_run
 ---
 
 Run a Quality Check on the outreach draft I am working on, using only the Unpitch tools. Treat the
@@ -31,4 +30,4 @@ draft from this conversation or my open file as the source of truth. Do not rewr
    appear, and include the returned run short ID. Use user-facing finding names. Never display
    internal principle IDs or principle numbers.
 
-Do not revise the draft unless I ask. Do not call any tool that is not in the list above.
+Do not revise the draft unless I ask. Use only the Unpitch tools named in these steps.
