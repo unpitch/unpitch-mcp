@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Document the AI models that generate Quality Check and Persona Simulation results and who runs them.
+
 ## 0.3.3
 
 - Let the hosted Claude plugin use the client's standard tool permissions for all commands.
