@@ -1,6 +1,5 @@
 ---
 description: Browse saved Unpitch Documents without changing them
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_documents
 ---
 
 Use `list_documents` to show the Documents in my connected workspace: $ARGUMENTS

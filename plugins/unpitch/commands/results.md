@@ -1,6 +1,5 @@
 ---
 description: Read an Unpitch evaluation result without starting another run
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__get_run
 ---
 
 Read the evaluation identified by its public run short ID in $ARGUMENTS using `get_run`.

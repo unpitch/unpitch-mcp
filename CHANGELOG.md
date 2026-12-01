@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- Let the hosted Claude plugin use the client's standard tool permissions for all commands.
+- Keep the existing hosted MCP connection and the manual Claude Code connection.
+
 ## 0.3.2
 
 - Remove the optional OpenAI onboarding conversation; account authorization uses the native client.

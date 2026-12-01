@@ -1,6 +1,5 @@
 ---
 description: Find business context in the connected Unpitch Knowledge Base
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__search_knowledge
 ---
 
 Search my Unpitch Knowledge Base for the concrete business question in $ARGUMENTS using

@@ -182,7 +182,7 @@ assertPackageFiles(codeRoot, codePackageFiles, "Claude Code plugin");
 const portableManifest = readJson(join(hostedRoot, "plugin.json"));
 assert.equal(portableManifest.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
 assert.equal(portableManifest.name, "unpitch-hosted");
-assert.equal(portableManifest.version, "0.3.2");
+assert.equal(portableManifest.version, "0.3.3");
 const openAiExtension = portableManifest.extensions?.["com.openai"];
 assert.ok(openAiExtension, "Portable manifest must declare the OpenAI extension");
 assert.ok(openAiExtension.interface, "Portable manifest must declare the OpenAI interface");
@@ -222,6 +222,11 @@ assert.equal(
 
 for (const file of filesBelow(hostedRoot)) {
   const text = readFileSync(join(hostedRoot, file), "utf8");
+  assert.doesNotMatch(
+    text,
+    /^\s*["']?allowed(?:-tools|Tools)["']?\s*:/m,
+    `Hosted plugin must use normal tool permissions: ${file}`,
+  );
   assert.equal(text.includes(codeClientId), false, `Hosted plugin leaks the Claude Code client ID: ${file}`);
   assert.equal(text.includes("callbackPort"), false, `Hosted plugin pins an OAuth callback: ${file}`);
 }
@@ -359,15 +364,9 @@ const expectedCommandTools = {
   ],
 };
 assertCommandTools(join(packageRoot, "commands"), "manual", "mcp__unpitch__", expectedCommandTools);
-assertCommandTools(
-  join(hostedRoot, "commands"),
-  "hosted plugin",
-  "mcp__plugin_unpitch-hosted_unpitch__",
-  expectedCommandTools,
-);
 assertCommandTools(join(codeRoot, "commands"), "manual", "mcp__unpitch__", expectedCommandTools);
 
-const normalizeCommand = (text) => text.replace(/^allowed-tools: .*$/m, "allowed-tools: <variant>");
+const commandBody = (text) => text.replace(/^allowed-tools: .*\r?\n/m, "");
 for (const command of commandNames) {
   const legacy = readFileSync(join(packageRoot, "commands", command), "utf8");
   const hosted = readFileSync(join(hostedRoot, "commands", command), "utf8");
@@ -378,13 +377,13 @@ for (const command of commandNames) {
     assertTitlePagination(code, "Claude Code commands/check.md");
   }
   assert.equal(
-    normalizeCommand(hosted),
-    normalizeCommand(legacy),
+    hosted,
+    commandBody(legacy),
     `Hosted commands/${command} differs from the legacy workflow`,
   );
   assert.equal(
-    normalizeCommand(code),
-    normalizeCommand(legacy),
+    code,
+    legacy,
     `Claude Code commands/${command} differs from the legacy workflow`,
   );
 }

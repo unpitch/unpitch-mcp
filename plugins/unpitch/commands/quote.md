@@ -1,6 +1,5 @@
 ---
 description: See the exact Simulation price before deciding to run it
-allowed-tools: mcp__plugin_unpitch-hosted_unpitch__list_documents, mcp__plugin_unpitch-hosted_unpitch__get_document, mcp__plugin_unpitch-hosted_unpitch__list_personas, mcp__plugin_unpitch-hosted_unpitch__quote_simulation
 ---
 
 Quote one Simulation for the Document and Persona I identify in $ARGUMENTS. This command must
