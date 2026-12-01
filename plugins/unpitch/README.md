@@ -8,6 +8,16 @@ buyers, then use the feedback to improve your outreach in the same conversation.
 Unpitch saves and evaluates the draft you choose. Your assistant revises it with you when you ask.
 It never spends quoted credits without explicit approval.
 
+## AI models used for evaluations
+
+When you ask for a Quality Check or Persona Simulation, the plugin sends the selected draft and
+relevant context to Unpitch. Unpitch's backend calls separate AI models to generate the evaluation
+results that the plugin returns to Claude.
+
+- **Quality Check** uses Google's Gemma 4 31B, fine-tuned and hosted by Unpitch.
+- **Persona Simulation** uses Anthropic's Claude Opus 5.5 to simulate the reader's reaction and
+  Anthropic's Claude Haiku 5.5 to analyze it. The Unpitch backend calls both models.
+
 This package uses Dynamic Client Registration. Installing it adds the plugin and connector
 definition; it does not prove that an Unpitch account is connected. Claude uses the plugin's connector settings. ChatGPT opens sign-in automatically during
 installation. Complete that sign-in, choose one workspace, and verify with

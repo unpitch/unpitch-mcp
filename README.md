@@ -61,6 +61,11 @@ Reads and Document writes are free. Quality Check uses included capacity first a
 when credits are needed. Simulation returns a quote before a run. A quoted spend is valid only after
 you explicitly approve that displayed quote, and one confirmation authorizes one run.
 
+Unpitch's backend calls separate AI models to generate the evaluation results returned to Claude.
+Unpitch hosts a fine-tuned version of Google's Gemma 4 31B for Quality Check. For Persona
+Simulation, the Unpitch backend calls Anthropic's Claude Opus 5.5 to simulate the reader's
+reaction and Claude Haiku 5.5 to analyze it.
+
 Tool details: [`docs/tools.md`](./docs/tools.md). Permissions and OAuth separation:
 [`docs/security.md`](./docs/security.md). Troubleshooting:
 [`docs/troubleshooting.md`](./docs/troubleshooting.md).
