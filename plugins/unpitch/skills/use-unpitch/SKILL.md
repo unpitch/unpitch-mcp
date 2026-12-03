@@ -43,12 +43,14 @@ request.
   the intended client before a follow-up that depends on it. Do not silently use the previous client.
   A quote confirmation or retry stays with the client of the original request.
 - "Show drafts" means list the selected client's current, unarchived Documents with
-  `list_documents`. Show the returned titles, or say the client has no drafts when the list is
-  exhausted. Use more pages when needed. A switch or draft listing needs only read tools.
+  `list_documents`. Follow the cursor through all pages before saying there are no drafts. Show the
+  titles, or reply with one sentence if the complete list has no unarchived Documents. Leave out
+  tool details, success messages, counts, and identifiers unless asked. If the read fails, say what
+  couldn't be loaded. A switch or draft listing needs only read tools.
 
 Example: The user says "Переходимо на клієнта Bonnie і Clyde." Once access is verified, reply
-"Добре, далі працюємо з Bonnie і Clyde." When the user then says "Покажи чернетки", list that
-client's drafts. Tool names, routing fields and raw responses stay out of this conversation.
+"Добре, далі працюємо з Bonnie і Clyde." When the user then says "Покажи чернетки" and the complete
+list is empty, reply "У Bonnie і Clyde поки немає чернеток."
 
 ## Route the request
 
