@@ -12,7 +12,7 @@ const commandNames = [
   "check.md", "context.md", "readers.md", "simulate.md", "documents.md", "document.md",
   "save.md", "revise.md", "knowledge.md", "results.md", "quote.md",
 ];
-const canonicalToolNames = [
+const commandToolNames = [
   "get_workspace_context",
   "list_documents",
   "get_document",
@@ -25,6 +25,7 @@ const canonicalToolNames = [
   "quote_simulation",
   "run_simulation",
 ];
+const serverToolNames = ["list_authorized_workspaces", ...commandToolNames];
 const expectedSkills = [
   "check-outreach",
   "choose-unpitch-reader",
@@ -95,12 +96,12 @@ function assertMirrored(subpath) {
   }
 }
 
-function assertExactToolRegistry(tools, label) {
+function assertExactToolRegistry(tools, expected, label) {
   assert.equal(new Set(tools).size, tools.length, `${label} contains a duplicate tool name`);
   assert.deepEqual(
     [...tools].sort(),
-    [...canonicalToolNames].sort(),
-    `${label} must contain the exact 11-tool Unpitch registry`,
+    [...expected].sort(),
+    `${label} must contain the exact ${expected.length}-tool Unpitch registry`,
   );
 }
 
@@ -141,7 +142,7 @@ function assertCommandTools(root, label, prefix, expectedByCommand) {
     }
     declarations.push({ command, path, tools });
   }
-  assertExactToolRegistry([...union], `${label} command allowed-tools union`);
+  assertExactToolRegistry([...union], commandToolNames, `${label} command allowed-tools union`);
   for (const { command, path, tools } of declarations) {
     const expected = expectedByCommand[command].map((suffix) => `${prefix}${suffix}`);
     assert.deepEqual(
@@ -182,7 +183,7 @@ assertPackageFiles(codeRoot, codePackageFiles, "Claude Code plugin");
 const portableManifest = readJson(join(hostedRoot, "plugin.json"));
 assert.equal(portableManifest.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
 assert.equal(portableManifest.name, "unpitch-hosted");
-assert.equal(portableManifest.version, "0.3.4");
+assert.equal(portableManifest.version, "0.3.5");
 const openAiExtension = portableManifest.extensions?.["com.openai"];
 assert.ok(openAiExtension, "Portable manifest must declare the OpenAI extension");
 assert.ok(openAiExtension.interface, "Portable manifest must declare the OpenAI interface");
@@ -293,7 +294,7 @@ assert.match(simulationSkill, /returned run short\s+ID/);
 assert.match(simulationSkill, /Never display internal UUIDs, principle/);
 const generalSkillPath = join(hostedRoot, "skills", "use-unpitch", "SKILL.md");
 const generalSkill = readFileSync(generalSkillPath, "utf8");
-assertExactToolRegistry(readToolTable(generalSkillPath), "use-unpitch tool registry");
+assertExactToolRegistry(readToolTable(generalSkillPath), serverToolNames, "use-unpitch tool registry");
 assertTitlePagination(generalSkill, "use-unpitch");
 const normalizedGeneralSkill = generalSkill.replace(/\s+/g, " ");
 assert.match(
@@ -324,6 +325,7 @@ assert.match(generalSkill, /Never expose internal UUIDs, principle IDs, principl
 
 assertExactToolRegistry(
   readToolTable(join(packageRoot, "docs", "tools.md")),
+  serverToolNames,
   "docs/tools.md registry",
 );
 
