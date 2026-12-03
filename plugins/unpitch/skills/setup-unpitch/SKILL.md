@@ -21,7 +21,8 @@ run shell commands, or ask the user to describe buttons. Do not send the user ba
 conversation or recommend reinstalling. Do not announce an investigation before this short result.
 
 If an available tool returns an authorization error, let the client handle its native sign-in
-prompt. If it supplies a sign-in action, ask the user to complete that action and choose a workspace.
+prompt. If it supplies a sign-in action, ask the user to complete that action and approve the scope
+shown on the consent screen.
 If no action is supplied, report the returned error and stop; do not invent a Connect button,
 Connectors tab, sign-in link, or other recovery control. Retry the workspace read at most once,
 only after the user confirms sign-in completed. Stop if that read fails.
@@ -34,5 +35,5 @@ existing `unpitch` server. Do not offer a ZIP or raw command as
 an alternative setup path.
 
 Never ask for a token, authorization code, client secret or browser callback URL in the conversation.
-Never claim the account is connected until `get_workspace_context` succeeds. One authorization grants
-access to one workspace; changing it requires native sign-in and choosing the new workspace.
+Never claim the account is connected until `get_workspace_context` succeeds. An Agency grant follows
+access to active clients. For a request to choose or switch clients, follow `$use-unpitch`.

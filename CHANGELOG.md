@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5
+
+- Recognize client selection and switching in ordinary conversations. Resolve the name against
+  the agency's current access and use that client for follow-up reads in the same chat.
+- Keep the confirmation short and handle draft listing without writes or evaluations.
+
 ## 0.3.4
 
 - Document the AI models that generate Quality Check and Persona Simulation results and who runs them.

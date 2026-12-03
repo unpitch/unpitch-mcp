@@ -1,14 +1,16 @@
 # Tool reference
 
-Eleven tools, all scoped to the one workspace you authorised. Names are stable; inputs are strict
-(unknown fields are rejected) and outputs are typed. Short IDs are the public identifiers you see
-in Unpitch URLs.
+An Agency connection can use active clients available to the connected user. A Personal or legacy
+grant may be scoped to one workspace. Find the client with `list_authorized_workspaces` and pass its
+`workspaceSlug` to workspace tools on an Agency connection. The server checks current access on every
+call. Inputs are strict and outputs are typed. Short IDs are the public identifiers in Unpitch URLs.
 
 ## Read
 
 | Tool                    | Input                                        | Returns                                                                                              | Cost |
 | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- |
-| `get_workspace_context` | none                                         | Workspace and organisation slugs, available evaluation capacity and credits, room left in the monthly integration limit and when it resets | Free |
+| `list_authorized_workspaces` | Optional name or slug `query` and page `cursor` | Accessible workspaces and pagination within this connection | Free |
+| `get_workspace_context` | workspace selector when required                                         | Workspace and organisation slugs, available evaluation capacity and credits, room left in the monthly integration limit and when it resets | Free |
 | `list_documents`        | optional `limit` (1–50) and page `cursor`    | A bounded page of Documents with title, type and the revision identity each later read or edit must name | Free |
 | `get_document`          | `documentShortId`                            | One Document with its typed content and current revision                                             | Free |
 | `search_knowledge`      | `query`, optional `limit` (1–20)             | A small set of workspace-scoped Knowledge Base excerpts, each with its source                        | Free |
@@ -40,7 +42,5 @@ names and omit internal principle identifiers and numbers.
 
 ## What is not here
 
-There is no tool that writes the Knowledge Base, creates or edits Personas, reads another
-workspace, or exports data. That is by design: the Knowledge Base and Personas are what every
-evaluation is scored against, and an agent that could change them could move the ground under its
-own results.
+The tools do not write to the Knowledge Base, create or edit Personas, export data, or cross the
+connected organisation's access boundary.

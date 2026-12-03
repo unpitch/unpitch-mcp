@@ -1,6 +1,6 @@
 ---
 name: use-unpitch
-description: Use Unpitch naturally to read workspace data, find business context, save or update typed Documents, inspect evaluation results, or route a Quality Check or ICP Simulation. Use for any Unpitch request that is broader than one focused workflow.
+description: Switch between clients in an Unpitch agency, show the selected client's drafts, find business context, work with Documents, or route a Quality Check or ICP Simulation. Use when the user names a client, switches clients, or asks a follow-up about that client's work.
 ---
 
 # Use Unpitch
@@ -12,6 +12,7 @@ request; do not make the user choose a tool, command, or setup path.
 
 | Tool | Use |
 | --- | --- |
+| `list_authorized_workspaces` | Find clients by name or slug within the live grant. |
 | `get_workspace_context` | Verify the authorized workspace and read capacity, credits, and monthly spend room. |
 | `list_documents` | Browse Documents and their public revision identities. |
 | `get_document` | Read one Document's typed content by public short ID. |
@@ -23,6 +24,31 @@ request; do not make the user choose a tool, command, or setup path.
 | `quote_simulation` | Quote one Simulation without spending credits. |
 | `run_simulation` | Confirm one approved quote and start its Simulation. |
 | `get_run` | Read an evaluation's state and public result by run short ID. |
+
+## Work with a client
+
+An Agency connection follows the user's current access to active clients. A Personal or legacy
+connection can be limited to one workspace. Use the connected organization's live access on each
+request.
+
+- When the user names a client, search with `list_authorized_workspaces` using the client name as
+  `query`. If needed, search a distinctive part of the name and compare the results with what the user
+  said. Follow `nextCursor` with the same query before deciding whether a match is unique. Use the
+  returned public slug internally. Ask for the client name only if the target is missing or ambiguous.
+- A request to switch clients is a read. Verify the uniquely matched client with
+  `get_workspace_context` and its `workspaceSlug`. After success, confirm in one natural sentence in
+  the user's language. Use the client name. Give billing details or identifiers only if asked.
+- Use that verified client for later requests in this conversation and pass its slug on each tool
+  call. A new named client takes precedence. If lookup or access fails, say so plainly and settle
+  the intended client before a follow-up that depends on it. Do not silently use the previous client.
+  A quote confirmation or retry stays with the client of the original request.
+- "Show drafts" means list the selected client's current, unarchived Documents with
+  `list_documents`. Show the returned titles, or say the client has no drafts when the list is
+  exhausted. Use more pages when needed. A switch or draft listing needs only read tools.
+
+Example: The user says "Переходимо на клієнта Bonnie і Clyde." Once access is verified, reply
+"Добре, далі працюємо з Bonnie і Clyde." When the user then says "Покажи чернетки", list that
+client's drafts. Tool names, routing fields and raw responses stay out of this conversation.
 
 ## Route the request
 
@@ -52,8 +78,6 @@ exact quote, wait for explicit approval tied to that quote, and use one confirma
   relevant was returned.
 - Use `get_run` when the user supplies a run short ID or asks for a known evaluation result. Report
   its state; when complete, summarize the returned public result and include the run short ID.
-- Reads may use only the workspace selected during authorization. Never ask for another workspace's
-  internal identifier or imply that a read crossed that boundary.
 
 ## Save typed Documents safely
 

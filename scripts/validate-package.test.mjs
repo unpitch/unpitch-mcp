@@ -274,20 +274,20 @@ expectValidatorFailure(
   "incomplete documented tool registry",
   (root) => mutateTextFile(join(root, "docs", "tools.md"), (text) =>
     text.replace(/^\| `search_knowledge`.*\n/m, "")),
-  /docs\/tools\.md registry must contain the exact 11-tool Unpitch registry/,
+  /docs\/tools\.md registry must contain the exact 12-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
-  "incomplete general skill tool registry",
+  "general skill missing dynamic client discovery",
   (root) => {
     for (const packageDirectory of ["unpitch", "unpitch-claude-code"]) {
       mutateTextFile(
         join(root, "plugins", packageDirectory, "skills", "use-unpitch", "SKILL.md"),
-        (text) => text.replace(/^\| `search_knowledge`.*\n/m, ""),
+        (text) => text.replace(/^\| `list_authorized_workspaces`.*\n/m, ""),
       );
     }
   },
-  /use-unpitch tool registry must contain the exact 11-tool Unpitch registry/,
+  /use-unpitch tool registry must contain the exact 12-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
