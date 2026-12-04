@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6
+
+- Reply with a single sentence when the selected client has no drafts. Report an incomplete read
+  when the draft list cannot be loaded.
+
 ## 0.3.5
 
 - Recognize client selection and switching in ordinary conversations. Resolve the name against
