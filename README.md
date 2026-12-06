@@ -16,15 +16,11 @@ assistant can use its tools.
 
 ## Add to Claude
 
-1. Open **Customize > Plugins**.
-2. Select **Add > Add marketplace**.
-3. Select **Add from a repository**, paste `https://github.com/unpitch/unpitch-mcp` in the URL
-   field, then select **Sync**.
-4. Add **Unpitch**.
-5. Open the plugin's **Connectors** tab, add or connect Unpitch, sign in, and choose the workspace it
-   may use.
-6. Ask: “Show my Unpitch workspace and available credits.” A successful
-   `get_workspace_context` response proves the account connection without spending credits.
+1. Open [Unpitch in Claude](https://claude.ai/directory/connectors/unpitch) and add Unpitch if prompted.
+2. Under **Connectors**, select **Connect** if prompted. Sign in to Unpitch and approve access to
+   the workspace you want Claude to use.
+3. Back on the Unpitch page, select **Try in chat** and ask “Show my Unpitch workspace and available
+   credits.” Seeing your workspace confirms the connection. This check uses no Unpitch credits.
 
 ## Connect Unpitch in ChatGPT
 
@@ -109,4 +105,4 @@ this repository; it does not license the separately hosted Unpitch application o
 Run `node scripts/validate-package.mjs` for local structural checks and
 `claude plugin validate --strict .` for Claude's authoritative manifest validation. Run
 `node scripts/build-archives.mjs` to build the ZIP used by publisher tooling and public-directory
-submission after validation. Customer setup uses the marketplace.
+submission after validation.

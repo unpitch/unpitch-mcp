@@ -86,13 +86,13 @@ node scripts/build-archives.mjs
 Use accounts with no prior Unpitch connector or cached authorization for the hosted checks. The
 Claude Code compatibility check additionally needs one client with the shipped setup.
 
-1. In Claude, follow **Customize > Plugins > Add > Add marketplace**, choose
-   **Add from a repository**, paste the repository URL, select **Sync**, install **Unpitch**, and
-   confirm the plugin is installed but the account is not represented as connected before OAuth.
+1. Open the [public Unpitch listing in Claude](https://claude.ai/directory/connectors/unpitch),
+   add **Unpitch**, and confirm Claude offers to connect the account under **Connectors**.
 2. In ChatGPT, open the [public Unpitch listing](https://chatgpt.com/plugins/plugin_asdk_app_6ad106d996588191b2a097c1891d859e),
    select **Install plugin**, then **Try in chat**. Verify the prompt to connect the account.
-3. On each hosted client, connect Unpitch, choose one workspace, and call
-   `get_workspace_context`. Record the client version and the workspace returned.
+3. On each hosted client, connect Unpitch, choose one workspace, and call `get_workspace_context`
+   in a new chat. In Claude, select **Try in chat** from the listing after connecting. Record the
+   client version and the workspace returned.
 4. Create a Document, update its exact revision, and force a stale-revision conflict to verify that
    newer content is not overwritten.
 5. Run an included Quality Check. Then test a quoted Quality Check and confirm that no spend occurs

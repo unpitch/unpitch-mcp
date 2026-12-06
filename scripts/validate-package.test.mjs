@@ -406,10 +406,24 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
-  "missing Try in chat step",
+  "missing ChatGPT Try in chat step",
   (root) => mutateTextFile(join(root, "README.md"), (text) =>
-    text.replace("Try in chat", "Open chat")),
+    text.replace("Select **Try in chat**. If ChatGPT asks", "Select **Open chat**. If ChatGPT asks")),
   /Try in chat/,
+);
+
+expectValidatorFailure(
+  "missing Claude Try in chat step",
+  (root) => mutateTextFile(join(root, "README.md"), (text) =>
+    text.replace("Back on the Unpitch page, select **Try in chat**", "Back on the Unpitch page, select **Open chat**")),
+  /Try in chat/,
+);
+
+expectValidatorFailure(
+  "Claude setup links to the private submission",
+  (root) => mutateTextFile(join(root, "README.md"), (text) =>
+    text.replace("https://claude.ai/directory/connectors/unpitch", "https://claude.ai/directory/manage/unpitch")),
+  /Claude setup must link to the public Unpitch connector listing/,
 );
 
 expectValidatorFailure(
@@ -429,7 +443,7 @@ expectValidatorFailure(
       "## What you can ask",
       "Run `claude mcp add --client-id public-client unpitch https://api.unpitch.ai/mcp`.\n\n## What you can ask",
     )),
-  /Customer README must keep marketplace setup as the one installation path/,
+  /Customer README must use the Claude and ChatGPT listings or the in-app Claude Code setup/,
 );
 
 for (const pluginDirectory of ["unpitch", "unpitch-claude-code"]) {
