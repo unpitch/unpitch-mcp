@@ -406,9 +406,16 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
-  "missing Try in chat step",
+  "missing ChatGPT Try in chat step",
   (root) => mutateTextFile(join(root, "README.md"), (text) =>
-    text.replace("Try in chat", "Open chat")),
+    text.replace("Select **Try in chat**. If ChatGPT asks", "Select **Open chat**. If ChatGPT asks")),
+  /Try in chat/,
+);
+
+expectValidatorFailure(
+  "missing Claude Try in chat step",
+  (root) => mutateTextFile(join(root, "README.md"), (text) =>
+    text.replace("Back on the Unpitch page, select **Try in chat**", "Back on the Unpitch page, select **Open chat**")),
   /Try in chat/,
 );
 
