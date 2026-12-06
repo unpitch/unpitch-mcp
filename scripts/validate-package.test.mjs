@@ -413,6 +413,13 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
+  "Claude setup links to the private submission",
+  (root) => mutateTextFile(join(root, "README.md"), (text) =>
+    text.replace("https://claude.ai/directory/connectors/unpitch", "https://claude.ai/directory/manage/unpitch")),
+  /Claude setup must link to the public Unpitch connector listing/,
+);
+
+expectValidatorFailure(
   "obsolete live DCR unavailability claim",
   (root) => mutateTextFile(join(root, "README.md"), (text) =>
     text.replace(
@@ -429,7 +436,7 @@ expectValidatorFailure(
       "## What you can ask",
       "Run `claude mcp add --client-id public-client unpitch https://api.unpitch.ai/mcp`.\n\n## What you can ask",
     )),
-  /Customer README must keep marketplace setup as the one installation path/,
+  /Customer README must use the Claude and ChatGPT listings or the in-app Claude Code setup/,
 );
 
 for (const pluginDirectory of ["unpitch", "unpitch-claude-code"]) {

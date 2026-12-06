@@ -405,9 +405,15 @@ assert.doesNotMatch(
   /live server does not\s+(?:>\s*)?support it yet/i,
   "README must not claim the live server lacks Dynamic Client Registration",
 );
-assert.match(readme, /Customize > Plugins/);
-assert.match(readme, /Add from a repository/);
-assert.match(readme, /select \*\*Sync\*\*/);
+const claudeSetup = readme.split("## Add to Claude\n")[1]?.split("\n## ")[0] ?? "";
+assert.match(
+  claudeSetup,
+  /\]\(https:\/\/claude\.ai\/directory\/connectors\/unpitch\)/,
+  "Claude setup must link to the public Unpitch connector listing",
+);
+assert.match(claudeSetup, /\*\*Connect\*\*/);
+assert.match(claudeSetup, /Try in chat/);
+assert.doesNotMatch(claudeSetup, /Add (?:a )?marketplace|Add from a repository/i);
 const chatgptSetup = readme.split("## Connect Unpitch in ChatGPT")[1]?.split("\n## ")[0] ?? "";
 assert.match(chatgptSetup, /https:\/\/chatgpt\.com\/plugins\/plugin_[\w-]+/);
 assert.match(chatgptSetup, /Install plugin/);
@@ -422,7 +428,7 @@ const customerReadme = readme.split("## Package layout and validation")[0];
 assert.doesNotMatch(
   customerReadme,
   /claude mcp add|claude plugin install|--client-id|download (?:a )?zip/i,
-  "Customer README must keep marketplace setup as the one installation path",
+  "Customer README must use the Claude and ChatGPT listings or the in-app Claude Code setup",
 );
 
 console.log(
