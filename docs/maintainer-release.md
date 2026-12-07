@@ -81,6 +81,11 @@ Build secondary upload archives only after those checks pass:
 node scripts/build-archives.mjs
 ```
 
+Use the same source commit and manifest version for both catalog submissions. Point the Claude
+submission at that commit and upload the hosted archive built from it to OpenAI. Commit listing
+copy changes before building a release. Record the shared version and commit alongside each portal's
+review status because approvals can arrive at different times.
+
 ## End-to-end checks after rollout
 
 Use accounts with no prior Unpitch connector or cached authorization for the hosted checks. The

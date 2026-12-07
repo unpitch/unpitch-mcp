@@ -1,8 +1,8 @@
 {
   "name": "unpitch-hosted",
   "displayName": "Unpitch",
-  "version": "0.3.6",
-  "description": "Make Claude better at outreach. Catch AI slop and weak spots in your messages. Test drafts with personas modeled on your ideal buyers, then use the feedback to improve your outreach in the same conversation.",
+  "version": "0.3.8",
+  "description": "Make Claude better at outreach. Get feedback on your cold emails from simulated buyers before you send.",
   "author": {
     "name": "Unpitch",
     "url": "https://unpitch.ai"

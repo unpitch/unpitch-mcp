@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8
+
+- Build the Claude and ChatGPT packages from the same commit at the same version.
+- Keep the published outreach descriptions in the corresponding plugin manifests.
+
 ## 0.3.6
 
 - Reply with a single sentence when the selected client has no drafts. Report an incomplete read
