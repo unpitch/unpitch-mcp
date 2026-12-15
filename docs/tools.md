@@ -10,7 +10,7 @@ call. Inputs are strict and outputs are typed. Short IDs are the public identifi
 | Tool                    | Input                                        | Returns                                                                                              | Cost |
 | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- |
 | `list_authorized_workspaces` | Optional name or slug `query` and page `cursor` | Accessible workspaces and pagination within this connection | Free |
-| `get_workspace_context` | workspace selector when required                                         | Workspace and organisation slugs, available evaluation capacity and credits, room left in the monthly integration limit and when it resets | Free |
+| `get_workspace_context` | workspace selector when required                                         | Workspace and organisation slugs, available credits, room left in the monthly integration limit and when it resets | Free |
 | `list_documents`        | optional `limit` (1–50) and page `cursor`    | A bounded page of Documents with title, type and the revision identity each later read or edit must name | Free |
 | `get_document`          | `documentShortId`                            | One Document with its typed content and current revision                                             | Free |
 | `search_knowledge`      | `query`, optional `limit` (1–20)             | A small set of workspace-scoped Knowledge Base excerpts, each with its source                        | Free |

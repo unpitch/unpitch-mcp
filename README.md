@@ -19,16 +19,16 @@ assistant can use its tools.
 1. Open [Unpitch in Claude](https://claude.ai/directory/connectors/unpitch) and add Unpitch if prompted.
 2. Under **Connectors**, select **Connect** if prompted. Sign in to Unpitch and approve access to
    the workspace you want Claude to use.
-3. Back on the Unpitch page, select **Try in chat** and ask “Show my Unpitch workspace and available
-   credits.” Seeing your workspace confirms the connection. This check uses no Unpitch credits.
+3. Back on the Unpitch page, select **Try in chat** and ask “Which Unpitch workspace is
+   connected?” If asked, name your client. This check uses no Unpitch credits.
 
 ## Connect Unpitch in ChatGPT
 
 1. Open [Unpitch in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad106d996588191b2a097c1891d859e) and select **Install plugin**.
 2. Select **Try in chat**. If ChatGPT asks you to **Connect** or **Reconnect**, follow the prompt,
    sign in to Unpitch, choose your workspace, and select **Approve**.
-3. Ask “Show my Unpitch workspace and available credits.” Seeing your workspace confirms the
-   connection. This check uses no credits.
+3. Start with your task. For example, name your client and ask “Show me their drafts.” To check
+   the connection alone, ask “Which Unpitch workspace is connected?” Both reads are free.
 
 ## Add to Claude Code
 
@@ -36,7 +36,7 @@ assistant can use its tools.
 2. Copy the setup instructions and paste them into Claude Code. It installs Unpitch from this
    marketplace and prepares or reuses your existing connection.
 3. Follow the sign-in prompt, choose your workspace, then return to Claude Code. Ask it to show the
-   connected workspace and available credits.
+   connected workspace.
 
 Existing users keep the `unpitch@unpitch` plugin, the same connection, and the existing `/unpitch`
 commands; this release adds seven more when the marketplace updates. The setup instructions handle connection details; you do
@@ -47,7 +47,7 @@ not need to enter an API key or client secret.
 - “Check this outreach draft with Unpitch.”
 - “Show me the Personas I can simulate against.”
 - “Simulate this exact draft against the CFO Persona.”
-- “Show my Unpitch workspace, included capacity, credits, and monthly room.”
+- “How many credits are available and how much is left in my monthly integration limit?”
 
 The workflow resolves the exact Document short ID and revision before an update or evaluation. If a
 title matches more than one Document, it asks you to choose rather than guessing. Results use
@@ -74,7 +74,7 @@ use additional tools to resolve the exact Document or read a result.
 
 | Command | Main operation | Purpose |
 | --- | --- | --- |
-| `context` | `get_workspace_context` | Connected workspace and available capacity |
+| `context` | `get_workspace_context` | Connected workspace, credits and monthly limit |
 | `documents` | `list_documents` | Browse saved drafts |
 | `document` | `get_document` | Read one draft and its revision |
 | `knowledge` | `search_knowledge` | Find business context |
@@ -102,7 +102,7 @@ this repository; it does not license the separately hosted Unpitch application o
 - `.agents/plugins/marketplace.json` is the OpenAI marketplace catalog and exposes only the hosted-safe
   plugin.
 
-Run `node scripts/validate-package.mjs` for local structural checks and
-`claude plugin validate --strict .` for Claude's authoritative manifest validation. Run
+Run `node --test scripts/*.test.mjs` for package tests, `node scripts/validate-package.mjs` for
+local structural checks and `claude plugin validate --strict .` for Claude's manifest validation. Run
 `node scripts/build-archives.mjs` to build the ZIP used by publisher tooling and public-directory
 submission after validation.

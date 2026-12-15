@@ -9,6 +9,10 @@ The user writes and revises in this assistant. Unpitch stores and evaluates the 
 user chooses. Treat the current conversation text or selected file as the source of truth. Never
 rewrite the draft unless the user explicitly asks.
 
+If the user has no draft selected or supplied yet, ask them to paste the message and stop before
+calling any tool. A starter or pasted message alone does not authorize saving or running a check.
+If the user simply shares their goal and message, explain the next step and wait for a request.
+
 ## Resolve the draft and Document
 
 1. Identify the exact draft text, title, and Document type from the user's request and current

@@ -4,8 +4,11 @@ description: Read workspace, Document, business, Persona, or evaluation context 
 
 Use only the read-only Unpitch tools described here to answer: $ARGUMENTS
 
-- With no more specific request, call `get_workspace_context` and report the connected workspace
-  and organisation, included evaluation capacity, available credits, monthly room, and reset time.
+- Use the selected client's verified `workspaceSlug`. If a named client is unresolved, stop for
+  client selection before any read. Never substitute the default or previous workspace.
+- For a connection check, call `get_workspace_context` once and give the returned workspace name.
+  Report available credits and monthly limits only if asked and only as returned. On
+  `workspace_required`, pause the request for client selection without requesting sign-in.
 - For a Document, use `list_documents` to resolve a title or `get_document` for a supplied public
   short ID. Show choices when a title is ambiguous; never guess.
 - For a business question, call `search_knowledge` with the concrete query and summarize the
