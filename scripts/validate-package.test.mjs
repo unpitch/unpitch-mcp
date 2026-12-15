@@ -139,7 +139,7 @@ expectValidatorFailure(
 
 expectValidatorFailure(
   "existing result read silently substitutes another URL",
-  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("run.resultUrl", "document.url")),
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("use `run.resultUrl` unchanged", "use `document.url` instead")),
   /must preserve the same run reporting rules/,
 );
 
@@ -234,6 +234,34 @@ expectValidatorFailure(
   (root) => mutateAllowedTools(root, (tools) => [
     ...tools, "mcp__unpitch__update_document",
   ], "document.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
+  "comparison can overwrite an original",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) =>
+    text.replace("Never call `update_document` for a comparison", "Update the original")),
+  /Comparisons must never edit existing drafts/,
+);
+
+expectValidatorFailure(
+  "Simulation loses variant read-back",
+  (root) => mutateMirroredSkill(root, "simulate-outreach", (text) =>
+    text.replace("read back the copy", "guess the copy")),
+  /must preserve the comparison workflow/,
+);
+
+expectValidatorFailure(
+  "manual Simulation loses creation",
+  (root) => mutateAllowedTools(root, (tools) =>
+    tools.filter((tool) => !tool.endsWith("__create_document")), "simulate.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
+  "manual Simulation gains update access",
+  (root) => mutateAllowedTools(root, (tools) =>
+    [...tools, "mcp__unpitch__update_document"], "simulate.md"),
   /allowed-tools differ from the canonical/,
 );
 

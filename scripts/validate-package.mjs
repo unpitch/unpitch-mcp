@@ -315,9 +315,13 @@ assert.match(
   /wait for their choice before writing\./,
   "use-unpitch must wait for a choice before saving without unsupported context",
 );
-assert.match(generalSkill, /only when the user clearly asked to save, create, move,/);
+assert.match(normalizedGeneralSkill, /Changing an existing Document with `update_document` requires an explicit request/);
 assert.match(generalSkill, /exact public short ID, revision, content hash, and update timestamp/);
 assert.match(generalSkill, /Never overwrite through a conflict or create a\s+duplicate/);
+const variantRules = (text) => text.split("## Compare email variants")[1]?.split("## ")[0].trim();
+const variants = variantRules(generalSkill);
+assert.match(variants, /Never call `update_document` for a comparison/, "Comparisons must never edit existing drafts");
+assert.match(variants, /Call `create_document`/, "Comparisons need separate copies");
 for (const path of [
   "skills/use-unpitch/SKILL.md",
   "skills/check-outreach/SKILL.md",
@@ -325,7 +329,9 @@ for (const path of [
   "commands/check.md",
   "commands/simulate.md",
 ]) {
-  const text = readFileSync(join(hostedRoot, path), "utf8").replace(/\s+/g, " ");
+  const source = readFileSync(join(hostedRoot, path), "utf8");
+  assert.equal(variantRules(source), variants, `${path} must preserve the comparison workflow`);
+  const text = source.replace(/\s+/g, " ");
   if (path.startsWith("skills/")) {
     assert.match(text, /Run every check needed.*Use both when both matter/, `${path} must choose checks from the problem`);
   }
@@ -380,6 +386,7 @@ const expectedCommandTools = {
     "get_workspace_context",
     "list_documents",
     "get_document",
+    "create_document",
     "list_personas",
     "quote_simulation",
     "run_simulation",

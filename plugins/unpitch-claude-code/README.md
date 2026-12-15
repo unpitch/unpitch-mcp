@@ -5,6 +5,10 @@
 Catch AI slop and weak spots in your messages. Test drafts with personas modeled on your ideal
 buyers. Use the feedback to improve your draft with Claude Code, in the same conversation.
 
+To compare approaches, Unpitch can draft, save and test separate email variants in the selected
+workspace without asking you to save each one. The original stays unchanged. You can ask for
+a read-only discussion.
+
 When you ask for outreach advice, Unpitch can use credits for multiple checks without
 asking before each one. You can set a budget, ask for prices first or request free reads only.
 

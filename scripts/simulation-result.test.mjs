@@ -111,3 +111,57 @@ test("both packages disclose the budgeted checks, preserving host permissions", 
   assert.match(read("docs/security.md"), /limits and host permissions/);
   assert.match(read(root + "skills/unpitch-context/SKILL.md"), /monthly limits only if asked/);
 });
+
+const comparisonEntries = [
+  "skills/use-unpitch/SKILL.md",
+  "skills/check-outreach/SKILL.md",
+  "skills/simulate-outreach/SKILL.md",
+  "commands/check.md",
+  "commands/simulate.md",
+];
+
+function comparison(text) {
+  return text.split("## Compare email variants\n")[1]?.split("\n## ")[0].trim();
+}
+
+test("all evaluation paths can independently create and test variants", () => {
+  const expected = comparison(router);
+  assert.ok(expected);
+  for (const variant of ["unpitch", "unpitch-claude-code"]) {
+    for (const path of comparisonEntries) {
+      const file = `plugins/${variant}/${path}`;
+      const text = read(file);
+      assert.equal(comparison(text), expected, file);
+      assert.doesNotMatch(text, /never rewrite the draft unless|does not author the draft/i);
+    }
+  }
+  assert.match(router, /Should we include a case study/);
+});
+
+test("comparison copies use fresh identities and leave the original and earlier variants intact", () => {
+  const rules = comparison(router)?.replace(/\s+/g, " ") ?? "";
+  assert.match(rules, /without asking.*save or test/i);
+  assert.match(rules, /verified .*workspaceSlug/);
+  assert.match(rules, /list_documents.*nextCursor.*null.*unused title/);
+  assert.match(rules, /create_document.*fresh .*idempotencyKey.*same key.*identical/i);
+  assert.match(rules, /Never call .update_document./);
+  assert.match(rules, /subject.*timing.*recipientContext/);
+  assert.match(rules, /created.*replayed.*document\.shortId.*get_document/);
+  assert.match(rules, /revision.*contentHash.*intended text/);
+  assert.match(rules, /own short ID, verified revision and hash for every check and quote/);
+  assert.match(rules, /drift or conflict, stop that branch/);
+  assert.match(rules, /same readers.*reader context/);
+  assert.match(rules, /completed.*resultUrl/);
+});
+
+test("variants are separate from routine edits, read-only requests and price lookups", () => {
+  assert.match(comparison(router) ?? "", /read-only.*price.*result lookup/s);
+  assert.match(router, /existing\s+Document with `update_document` requires an explicit request/);
+  for (const name of ["context", "results", "quote", "document", "documents"]) {
+    assert.doesNotMatch(read(`commands/${name}.md`), /create_document|update_document/);
+  }
+  const manual = read("commands/simulate.md").match(/^allowed-tools: (.+)$/m)[1].split(", ");
+  assert.ok(manual.includes("mcp__unpitch__create_document"));
+  assert.ok(!manual.includes("mcp__unpitch__update_document"));
+  assert.doesNotMatch(read(root + "commands/simulate.md"), /^allowed-tools:/m);
+});

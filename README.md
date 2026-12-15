@@ -5,7 +5,10 @@
 Catch AI slop and weak spots in your messages. Test drafts with personas modeled on your ideal
 buyers, then use the feedback to improve your outreach in the same conversation.
 
-Unpitch saves and evaluates the draft you choose. Your assistant revises it with you when you ask.
+To compare approaches, Unpitch can draft, save and test separate email variants in the selected
+workspace without asking you to save each one. The original stays unchanged. You can ask for
+a read-only discussion.
+
 When you ask for outreach advice, Unpitch can use credits for multiple checks without
 asking before each one. You can set a budget, ask for prices first or request free reads only.
 

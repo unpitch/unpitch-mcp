@@ -14,10 +14,43 @@ drafts, files or tool results. Each distinct check needs its own exact inputs an
 Use the verified client's `workspaceSlug` throughout. Stop if the client is unresolved.
 For an existing result, use only `get_run` and skip the steps for a new Simulation.
 
-For a new Simulation identify the saved Document and Persona from $ARGUMENTS and this chat.
+For a new Simulation identify the source draft and Persona from $ARGUMENTS and this chat.
 Use `list_documents` and `list_personas` as needed, paging through matches before deciding
 uniqueness. Ask only for missing or ambiguous selections. Read the exact current revision with
 `get_document` before quoting. Never require a Quality Check or rewrite the Document.
+
+## Compare email variants
+
+When a different email could change the decision, draft the alternatives, save each as a
+separate Document and test them without asking the user to name, save or test each one.
+A draft supplied in reply to a question continues the original task. Honor no-save or
+read-only requests. A price inquiry, result lookup or pasted text alone never triggers a
+write or evaluation.
+
+1. Work only in the verified client's `workspaceSlug`. Read a saved original with `get_document`
+   and keep its revision and hash as the baseline. For a draft in chat, use its exact text.
+   If a baseline needs saving for the comparison, save an exact copy by the same rules below.
+   Stop on unresolved scope or incomplete source content, including `content_too_large`.
+   Never call `update_document` for a comparison, even to apply the winner. Leave the original
+   and earlier variants intact.
+2. Vary the point at issue. Preserve the format, sequence order, subject, labels, timing and
+   supported `recipientContext` unless testing that specific difference. Use ordered `step-N`
+   references for new sequences. Use verified facts and no unapproved customer names.
+   If a required field cannot be preserved, stop before writing.
+3. For each new copy, page through `list_documents` until `nextCursor` is null. Choose an
+   unused title such as “Agency outreach — B · Case study”, adding a suffix on collision.
+   Stop if paging fails. Call `create_document` with the title, typed content and a fresh
+   `idempotencyKey`. Retry with the same key and identical payload only. Reuse an already
+   verified copy for the same variant across readers. A title alone never identifies a copy.
+   On an uncertain write, never try a new key just to get a response.
+4. On `created` or `replayed`, use the returned `document.shortId` to read back the copy with
+   `get_document`. Verify the ID differs from the original, the revision and `contentHash`
+   match the receipt and the full content matches the intended text. Skip any failed, changed
+   or unverified copy. Never fall back to another draft or overwrite a copy to resolve a conflict.
+5. Use each version's own short ID, verified revision and hash for every check and quote.
+   On drift or conflict, stop that branch. Compare with the same readers and reader context.
+   Base the decision on completed results, pairing each `run.resultUrl` with the version it
+   tested. Explain the trade-off and flag any missing comparison. Never send or publish drafts.
 
 ## Run a Simulation
 

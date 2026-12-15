@@ -108,7 +108,10 @@ Claude Code compatibility check additionally needs one client with the shipped s
    tests both wording and buyer reaction when relevant and explains the decision in one reply.
    Verify the exact private result link, user budget and absence of duplicate charges on retries.
    Use only user-facing finding names without internal principle IDs or numbers.
-7. On a client with the shipped `unpitch@unpitch` plugin and manual `unpitch` server, sync this
+7. Ask whether adding a case study would help. Verify that the assistant creates and checks a
+   separate variant without a save prompt. Confirm the original content, revision and hash stay
+   unchanged, a retry creates no duplicate and each private link opens the tested version.
+8. On a client with the shipped `unpitch@unpitch` plugin and manual `unpitch` server, sync this
    marketplace and update `unpitch@unpitch`. Verify all eleven `/unpitch` commands still use that
    server. On a clean client, run the documented marketplace, plugin, and `claude mcp add` commands.
    In both cases, run `/mcp`, select `unpitch`, and verify the existing public client returns to

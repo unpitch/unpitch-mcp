@@ -5,8 +5,7 @@ description: Simulate the intended buyer’s response to a saved message when th
 
 # Simulate outreach with Unpitch
 
-The user writes and revises in this assistant. Unpitch evaluates the exact saved Document revision;
-it does not author the draft. Never rewrite the draft unless the user explicitly asks.
+Evaluate each exact saved revision. Draft and test alternatives as separate copies when needed.
 
 Work out what the user needs to decide. Run every check needed to answer that question
 without waiting for the user to name a tool or request each run. Use Quality Check for the
@@ -33,13 +32,46 @@ Use the verified client throughout, including polling. For a newly named client,
 unique match with `get_workspace_context`. Pass its `workspaceSlug` on every workspace call.
 Stop on lookup or access failure. Never fall back to another client.
 
-1. Reuse a selected Document. For title lookup, follow every page of `list_documents` before
+1. Reuse the selected source drafts. For title lookup, follow every page of `list_documents` before
    deciding a title is unique. If ambiguous or incomplete, ask for a selection before proceeding.
-2. For unsaved text, follow the revision-safe save rules in `check-outreach` only with clear
-   write intent. Never require a Quality Check to simulate.
+2. For comparison copies use the creation rules below. For other unsaved text, require clear
+   save intent. Never require a Quality Check to simulate.
 3. Resolve the saved Persona with `list_personas`. Page through plausible matches and clarify
    only genuine ambiguity. Keep the Persona's short ID and version timestamp internal.
 4. Read the selected Document with `get_document` immediately before quoting.
+
+## Compare email variants
+
+When a different email could change the decision, draft the alternatives, save each as a
+separate Document and test them without asking the user to name, save or test each one.
+A draft supplied in reply to a question continues the original task. Honor no-save or
+read-only requests. A price inquiry, result lookup or pasted text alone never triggers a
+write or evaluation.
+
+1. Work only in the verified client's `workspaceSlug`. Read a saved original with `get_document`
+   and keep its revision and hash as the baseline. For a draft in chat, use its exact text.
+   If a baseline needs saving for the comparison, save an exact copy by the same rules below.
+   Stop on unresolved scope or incomplete source content, including `content_too_large`.
+   Never call `update_document` for a comparison, even to apply the winner. Leave the original
+   and earlier variants intact.
+2. Vary the point at issue. Preserve the format, sequence order, subject, labels, timing and
+   supported `recipientContext` unless testing that specific difference. Use ordered `step-N`
+   references for new sequences. Use verified facts and no unapproved customer names.
+   If a required field cannot be preserved, stop before writing.
+3. For each new copy, page through `list_documents` until `nextCursor` is null. Choose an
+   unused title such as “Agency outreach — B · Case study”, adding a suffix on collision.
+   Stop if paging fails. Call `create_document` with the title, typed content and a fresh
+   `idempotencyKey`. Retry with the same key and identical payload only. Reuse an already
+   verified copy for the same variant across readers. A title alone never identifies a copy.
+   On an uncertain write, never try a new key just to get a response.
+4. On `created` or `replayed`, use the returned `document.shortId` to read back the copy with
+   `get_document`. Verify the ID differs from the original, the revision and `contentHash`
+   match the receipt and the full content matches the intended text. Skip any failed, changed
+   or unverified copy. Never fall back to another draft or overwrite a copy to resolve a conflict.
+5. Use each version's own short ID, verified revision and hash for every check and quote.
+   On drift or conflict, stop that branch. Compare with the same readers and reader context.
+   Base the decision on completed results, pairing each `run.resultUrl` with the version it
+   tested. Explain the trade-off and flag any missing comparison. Never send or publish drafts.
 
 ## Run a Simulation
 
@@ -57,7 +89,7 @@ Never reuse a quote after the inputs change. Get a fresh quote for each new comp
 Once a run is known, poll only `get_run` until terminal or user action is needed.
 
 Use only user-facing Persona, finding, and principle names. Never display internal UUIDs, principle
-IDs, principle numbers, raw prompts, or provider data. Do not rewrite the draft unless asked.
+IDs, principle numbers, raw prompts, or provider data. Leave the source draft intact.
 
 ## Report a run
 

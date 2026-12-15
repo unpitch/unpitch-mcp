@@ -18,7 +18,7 @@ request; do not make the user choose a tool, command, or setup path.
 | `get_document` | Read one Document's typed content by public short ID. |
 | `search_knowledge` | Find workspace-scoped business context for a specific question. |
 | `list_personas` | Browse eligible ICP Personas and their public version timestamps. |
-| `create_document` | Save one new typed Document after explicit write intent. |
+| `create_document` | Save a requested draft or a separate comparison copy. |
 | `update_document` | Apply an explicitly requested, revision-checked Document change. |
 | `run_quality_check` | Start or confirm a Quality Check for one exact Document revision. |
 | `quote_simulation` | Quote one Simulation without spending credits. |
@@ -88,9 +88,44 @@ If blocked, explain the obstacle briefly and continue with the evidence you have
 - “Which of these two emails should we use?” Compare both versions with the same relevant
   readers. Identify where their reactions differ, recommend a choice and explain its trade-off.
   If they disagree, say which audience each version suits and why.
-- “Why would she stop there?” Explain the saved reading. If comparing another opener would
-  resolve a new question, test the relevant saved version against the same reader.
+- “Should we include a case study?” Compare the original with a separate version using
+  a verified example. Test both with the same relevant readers and recommend which to send.
+- “Why would she stop there?” Explain the saved reading. If another opener would resolve
+  a new question, draft and test it separately against the same reader.
 - “Show me the last result.” Read that run without launching a new one.
+
+## Compare email variants
+
+When a different email could change the decision, draft the alternatives, save each as a
+separate Document and test them without asking the user to name, save or test each one.
+A draft supplied in reply to a question continues the original task. Honor no-save or
+read-only requests. A price inquiry, result lookup or pasted text alone never triggers a
+write or evaluation.
+
+1. Work only in the verified client's `workspaceSlug`. Read a saved original with `get_document`
+   and keep its revision and hash as the baseline. For a draft in chat, use its exact text.
+   If a baseline needs saving for the comparison, save an exact copy by the same rules below.
+   Stop on unresolved scope or incomplete source content, including `content_too_large`.
+   Never call `update_document` for a comparison, even to apply the winner. Leave the original
+   and earlier variants intact.
+2. Vary the point at issue. Preserve the format, sequence order, subject, labels, timing and
+   supported `recipientContext` unless testing that specific difference. Use ordered `step-N`
+   references for new sequences. Use verified facts and no unapproved customer names.
+   If a required field cannot be preserved, stop before writing.
+3. For each new copy, page through `list_documents` until `nextCursor` is null. Choose an
+   unused title such as “Agency outreach — B · Case study”, adding a suffix on collision.
+   Stop if paging fails. Call `create_document` with the title, typed content and a fresh
+   `idempotencyKey`. Retry with the same key and identical payload only. Reuse an already
+   verified copy for the same variant across readers. A title alone never identifies a copy.
+   On an uncertain write, never try a new key just to get a response.
+4. On `created` or `replayed`, use the returned `document.shortId` to read back the copy with
+   `get_document`. Verify the ID differs from the original, the revision and `contentHash`
+   match the receipt and the full content matches the intended text. Skip any failed, changed
+   or unverified copy. Never fall back to another draft or overwrite a copy to resolve a conflict.
+5. Use each version's own short ID, verified revision and hash for every check and quote.
+   On drift or conflict, stop that branch. Compare with the same readers and reader context.
+   Base the decision on completed results, pairing each `run.resultUrl` with the version it
+   tested. Explain the trade-off and flag any missing comparison. Never send or publish drafts.
 
 ## Read without changing data
 
@@ -138,10 +173,10 @@ For completed `quality_check`, report its verdict and findings in order. For com
 
 ## Save typed Documents safely
 
-Call `create_document` or `update_document` only when the user clearly asked to save, create, move,
-rename, or change a Document. A request to read, summarize, search, or inspect does not authorize a
-write. Standalone Documents need no project; include `projectShortId` only when the user selected a
-project.
+Outside comparison copies, create a Document only on clear save intent. Changing an existing
+Document with `update_document` requires an explicit request for that edit. Reading, summarizing
+or searching alone never authorizes a write. Include `projectShortId` only for a project the
+user selected.
 
 Use the live advertised input schema and returned typed content as the authority for supported
 fields. Preserve the supported content shape instead of flattening everything into a generic

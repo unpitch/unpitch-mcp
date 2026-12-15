@@ -28,6 +28,13 @@ Every write and every run names an `idempotencyKey`, so a retry never creates a 
 revision-checked: a stale revision returns a conflict instead of overwriting newer work. Read the
 Document again and retry against the current revision.
 
+### Comparing email variants
+
+The assistant can create separate drafts to answer an outreach question. It checks every page
+for title collisions and creates each copy with its own operation key. After creation or replay,
+it reads the returned short ID and verifies the revision, hash and content before testing.
+The original remains available as a baseline. No comparison calls `update_document`.
+
 ## Evaluate
 
 | Tool                | Input                                                  | Returns                                                                                         | Cost                                                                          |
