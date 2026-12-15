@@ -280,7 +280,6 @@ for (const skillName of expectedSkills) {
 
 const checkSkill = readFileSync(join(hostedRoot, "skills", "check-outreach", "SKILL.md"), "utf8");
 assertTitlePagination(checkSkill, "check-outreach");
-assert.match(checkSkill, /explicit yes tied to that displayed quote/);
 assert.match(checkSkill, /returned run short\s+ID/);
 assert.match(checkSkill, /Never display internal principle IDs/);
 const setupSkill = readFileSync(join(hostedRoot, "skills", "setup-unpitch", "SKILL.md"), "utf8");
@@ -289,7 +288,6 @@ assert.match(setupSkill, /install from the marketplace and prepare or reuse the\
 assert.match(setupSkill, /Do not offer a ZIP or raw command as\s+an alternative setup path/);
 assert.doesNotMatch(setupSkill, /claude mcp add|--client-id/);
 const simulationSkill = readFileSync(join(hostedRoot, "skills", "simulate-outreach", "SKILL.md"), "utf8");
-assert.match(simulationSkill, /One confirmation authorizes one Simulation/);
 assert.match(simulationSkill, /returned run short\s+ID/);
 assert.match(simulationSkill, /Never display internal UUIDs, principle/);
 const generalSkillPath = join(hostedRoot, "skills", "use-unpitch", "SKILL.md");
@@ -320,7 +318,30 @@ assert.match(
 assert.match(generalSkill, /only when the user clearly asked to save, create, move,/);
 assert.match(generalSkill, /exact public short ID, revision, content hash, and update timestamp/);
 assert.match(generalSkill, /Never overwrite through a conflict or create a\s+duplicate/);
-assert.match(generalSkill, /one confirmation for one run/);
+for (const path of [
+  "skills/use-unpitch/SKILL.md",
+  "skills/check-outreach/SKILL.md",
+  "skills/simulate-outreach/SKILL.md",
+  "commands/check.md",
+  "commands/simulate.md",
+]) {
+  const text = readFileSync(join(hostedRoot, path), "utf8").replace(/\s+/g, " ");
+  if (path.startsWith("skills/")) {
+    assert.match(text, /Run every check needed.*Use both when both matter/, `${path} must choose checks from the problem`);
+  }
+  assert.match(text, /Do not ask for a separate yes per run/, `${path} must avoid a duplicate approval prompt`);
+  assert.match(text, /budget across all checks, ask-first preference and host permissions/, `${path} must respect user and host restrictions`);
+  assert.match(text, /A price inquiry or a result lookup alone never authorizes a run/, `${path} must keep reads free`);
+}
+
+const reportHeading = "## Report a run\n";
+const report = (text) => text.split(reportHeading)[1]?.split("\n## ")[0].trim();
+const simulationReport = report(simulationSkill);
+assert.ok(simulationReport?.includes("run.result.analysis.answer"), "Simulation needs the saved answer");
+assert.ok(simulationReport.includes("run.resultUrl"), "Simulation needs the optional private link");
+for (const path of ["skills/use-unpitch/SKILL.md", "commands/simulate.md", "commands/results.md", "commands/context.md"]) {
+  assert.equal(report(readFileSync(join(hostedRoot, path), "utf8")), simulationReport, `${path} must preserve the same run reporting rules`);
+}
 assert.match(generalSkill, /Never expose internal UUIDs, principle IDs, principle\s+numbers/);
 
 assertExactToolRegistry(

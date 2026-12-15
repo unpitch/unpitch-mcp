@@ -27,8 +27,9 @@ Claude Code reads context, writes Documents, and spends only on evaluation.
 - Reads are scoped to the authorised workspace: its slug, Knowledge Base excerpts with sources,
   Personas, Documents and run results.
 - Writes are limited to Documents, and every write is revision-checked.
-- Evaluation spends credits only after you confirm a quote in Claude Code, and Simulation is never
-  started without one.
+- An outreach question can require several evaluations. The assistant chooses the checks,
+  respects user limits and host permissions, and handles each server quote for its exact inputs.
+  A price question or a request to read a saved result alone never starts an evaluation.
 - The server never writes the Knowledge Base or Personas, never reads another workspace, and never
   exposes internal prompts or raw provider data. Plugin workflows also omit internal principle IDs
   and principle numbers from user-facing results.

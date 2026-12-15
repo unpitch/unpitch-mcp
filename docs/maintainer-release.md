@@ -70,6 +70,7 @@ From the marketplace root, run:
 
 ```sh
 node scripts/validate-package.mjs
+node --test scripts/*.test.mjs
 claude plugin validate --strict .
 claude plugin validate --strict ./plugins/unpitch
 claude plugin validate --strict ./plugins/unpitch-claude-code
@@ -100,10 +101,13 @@ Claude Code compatibility check additionally needs one client with the shipped s
    client version and the workspace returned.
 4. Create a Document, update its exact revision, and force a stale-revision conflict to verify that
    newer content is not overwritten.
-5. Run an included Quality Check. Then test a quoted Quality Check and confirm that no spend occurs
-   before the displayed quote is explicitly approved.
-6. Quote and run one Simulation. Confirm that one approval creates one run and that the result uses
-   user-facing finding names without internal principle IDs or numbers.
+5. With a separately authorized test budget, verify that a price inquiry starts no evaluation.
+   Request one Quality Check. Verify that the exact quote is confirmed internally, without a
+   second chat prompt or a balance summary. Respect any host permission or budget restriction.
+6. Ask why an existing draft is getting few replies. Check whether the assistant independently
+   tests both wording and buyer reaction when relevant and explains the decision in one reply.
+   Verify the exact private result link, user budget and absence of duplicate charges on retries.
+   Use only user-facing finding names without internal principle IDs or numbers.
 7. On a client with the shipped `unpitch@unpitch` plugin and manual `unpitch` server, sync this
    marketplace and update `unpitch@unpitch`. Verify all eleven `/unpitch` commands still use that
    server. On a clean client, run the documented marketplace, plugin, and `claude mcp add` commands.

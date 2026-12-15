@@ -120,6 +120,30 @@ try {
 }
 
 expectValidatorFailure(
+  "router requires users to commission every check",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("Run every check needed", "Wait for a command")),
+  /must choose checks from the problem/,
+);
+
+expectValidatorFailure(
+  "QC asks again after the user requested the check",
+  (root) => mutateMirroredSkill(root, "check-outreach", (text) => text.replace("Do not ask for a separate yes per run", "Ask for a second yes")),
+  /must avoid a duplicate approval prompt/,
+);
+
+expectValidatorFailure(
+  "Simulation ignores host controls",
+  (root) => mutateMirroredSkill(root, "simulate-outreach", (text) => text.replace("ask-first preference and host permissions", "current task")),
+  /must respect user and host restrictions/,
+);
+
+expectValidatorFailure(
+  "existing result read silently substitutes another URL",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("run.resultUrl", "document.url")),
+  /must preserve the same run reporting rules/,
+);
+
+expectValidatorFailure(
   "missing standalone command",
   (root) => rmSync(join(root, "plugins/unpitch/commands/quote.md")),
   /missing or unexpected public package file/,

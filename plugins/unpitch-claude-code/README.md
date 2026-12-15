@@ -5,6 +5,9 @@
 Catch AI slop and weak spots in your messages. Test drafts with personas modeled on your ideal
 buyers. Use the feedback to improve your draft with Claude Code, in the same conversation.
 
+When you ask for outreach advice, Unpitch can use credits for multiple checks without
+asking before each one. You can set a budget, ask for prices first or request free reads only.
+
 Install Unpitch from the marketplace and let Claude Code complete the connection setup:
 
 1. Open **Settings > Integrations** in Unpitch and choose **Set up** beside Claude Code.

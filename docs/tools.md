@@ -10,12 +10,12 @@ call. Inputs are strict and outputs are typed. Short IDs are the public identifi
 | Tool                    | Input                                        | Returns                                                                                              | Cost |
 | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- |
 | `list_authorized_workspaces` | Optional name or slug `query` and page `cursor` | Accessible workspaces and pagination within this connection | Free |
-| `get_workspace_context` | workspace selector when required                                         | Workspace and organisation slugs, available evaluation capacity and credits, room left in the monthly integration limit and when it resets | Free |
+| `get_workspace_context` | workspace selector when required                                         | Workspace and organisation slugs, available credits, room left in the monthly integration limit and when it resets | Free |
 | `list_documents`        | optional `limit` (1–50) and page `cursor`    | A bounded page of Documents with title, type and the revision identity each later read or edit must name | Free |
 | `get_document`          | `documentShortId`                            | One Document with its typed content and current revision                                             | Free |
 | `search_knowledge`      | `query`, optional `limit` (1–20)             | A small set of workspace-scoped Knowledge Base excerpts, each with its source                        | Free |
 | `list_personas`         | optional `limit` (1–50) and page `cursor`    | Personas eligible for Simulation, marked standard or researched                                      | Free |
-| `get_run`               | `runShortId`                                 | The run short ID, current state, and completed public result when ready; no result URL is returned    | Free |
+| `get_run`               | `runShortId`                                 | Run state and public result when ready. A completed Simulation may include a private link    | Free |
 
 ## Write
 
@@ -32,13 +32,24 @@ Document again and retry against the current revision.
 
 | Tool                | Input                                                  | Returns                                                                                         | Cost                                                                          |
 | ------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `run_quality_check` | `idempotencyKey`, `documentShortId`, `expectedRevision`, `expectedContentHash`, optional `quoteReference` | A run short ID to poll with `get_run`, or a five-minute quote to confirm when credits are needed | Included capacity first; credits only after a confirmed quote                 |
+| `run_quality_check` | `idempotencyKey`, `documentShortId`, `expectedRevision`, `expectedContentHash`, optional `quoteReference` | A run short ID to poll with `get_run`, or a five-minute quote to confirm when credits are needed | Confirm a returned quote with the same operation key                 |
 | `quote_simulation`  | `idempotencyKey`, `documentShortId`, `expectedRevision`, `expectedContentHash`, `personaShortId`, `expectedPersonaUpdatedAt` | A five-minute quote with the price and the room left in the monthly limit; nothing is spent     | Free                                                                          |
-| `run_simulation`    | the same fields as `quote_simulation` plus the `quoteReference` it returned | A run short ID to poll with `get_run`                                                           | The displayed quote is authoritative; credits are spent only after approval   |
+| `run_simulation`    | the same fields as `quote_simulation` plus the `quoteReference` it returned | A run short ID to poll with `get_run`                                                           | The server quote sets the price for the requested run   |
 
-Runs are asynchronous. Poll `get_run` until the result is ready, then summarize the returned result
-and include its run short ID. The tool does not return a result URL. Present user-facing finding
-names and omit internal principle identifiers and numbers.
+Runs are asynchronous. Use the returned short ID and the same workspace to poll `get_run`.
+The assistant chooses the checks needed for the question, tracks the budget across them and
+handles each quote internally. Reading a saved result spends no credits.
+
+### Reading a Persona Reaction
+
+For a completed Simulation, `run.result.reactions[0]` describes what the simulated reader did.
+The optional `run.result.analysis.answer` assesses the entire draft, including text the reader
+may have skipped. It can recommend one change, ask a question with two possible paths, or
+explain what to keep. Missing or unavailable Analysis leaves the reaction usable on its own.
+
+When supplied, `run.resultUrl` is a private link to the tested version and the specific run.
+Use it exactly as returned. It grants no access. Older responses can omit either field.
+Quality Check keeps its own verdict and findings.
 
 ## What is not here
 
