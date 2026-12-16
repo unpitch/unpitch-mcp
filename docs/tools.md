@@ -15,7 +15,8 @@ call. Inputs are strict and outputs are typed. Short IDs are the public identifi
 | `get_document`          | `documentShortId`                            | One Document with its typed content and current revision                                             | Free |
 | `search_knowledge`      | `query`, optional `limit` (1–20)             | A small set of workspace-scoped Knowledge Base excerpts, each with its source                        | Free |
 | `list_personas`         | optional `limit` (1–50) and page `cursor`    | Personas eligible for Simulation, marked standard or researched                                      | Free |
-| `get_run`               | `runShortId`                                 | Run state and public result when ready. A completed Simulation may include a private link    | Free |
+| `list_persona_roles` | Optional title or function query, page cursor and limit | Scoped roles, creation permission and current Standard price | Free |
+| `get_run`               | `runShortId`                                 | Evaluation or Standard build state and public result when ready. A completed Simulation may include a private link    | Free |
 
 ## Write
 
@@ -23,6 +24,7 @@ call. Inputs are strict and outputs are typed. Short IDs are the public identifi
 | ----------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- | ---- |
 | `create_document` | `idempotencyKey`, `title`, typed `content`, optional `projectShortId` | The new Document's short ID and revision                                | Free |
 | `update_document` | `idempotencyKey`, `documentShortId`, `expectedRevision`, `expectedContentHash`, `expectedUpdatedAt`, and at least one of `title`, `projectShortId`, `content` | The new revision, or a conflict if the Document changed since your read | Free |
+| `create_standard_persona` | `roleRef`, `expectedPriceCredits`, `idempotencyKey`, optional `facets` and user-sourced `situation` | An exact saved reader or a build to poll with `get_run` | Current Standard price for a new build, free reuse |
 
 Every write and every run names an `idempotencyKey`, so a retry never creates a duplicate. `update_document` is
 revision-checked: a stale revision returns a conflict instead of overwriting newer work. Read the
@@ -60,5 +62,5 @@ Quality Check keeps its own verdict and findings.
 
 ## What is not here
 
-The tools do not write to the Knowledge Base, create or edit Personas, export data, or cross the
+The tools do not write to the Knowledge Base, edit existing Personas, build custom roles or start research, export data, or cross the
 connected organisation's access boundary.

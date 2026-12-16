@@ -5,6 +5,10 @@
 Catch AI slop and weak spots in your messages. Test drafts with personas modeled on your ideal
 buyers. Use the feedback to improve your draft with Claude Code, in the same conversation.
 
+Unpitch identifies who needs to act on your message. If a relevant buyer is missing, an
+authorised assistant can spend credits to create a Standard Persona in the selected workspace
+and continue the analysis. It cannot edit existing Personas or start Persona Research.
+
 To compare approaches, Unpitch can draft, save and test separate email variants in the selected
 workspace without asking you to save each one. The original stays unchanged. You can ask for
 a read-only discussion.
