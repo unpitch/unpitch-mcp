@@ -70,6 +70,7 @@ From the marketplace root, run:
 
 ```sh
 node scripts/validate-package.mjs
+node --test scripts/*.test.mjs
 claude plugin validate --strict .
 claude plugin validate --strict ./plugins/unpitch
 claude plugin validate --strict ./plugins/unpitch-claude-code
@@ -100,14 +101,29 @@ Claude Code compatibility check additionally needs one client with the shipped s
    client version and the workspace returned.
 4. Create a Document, update its exact revision, and force a stale-revision conflict to verify that
    newer content is not overwritten.
-5. Run an included Quality Check. Then test a quoted Quality Check and confirm that no spend occurs
-   before the displayed quote is explicitly approved.
-6. Quote and run one Simulation. Confirm that one approval creates one run and that the result uses
-   user-facing finding names without internal principle IDs or numbers.
-7. On a client with the shipped `unpitch@unpitch` plugin and manual `unpitch` server, sync this
+5. With a separately authorized test budget, verify that a price inquiry starts no evaluation.
+   Request one Quality Check. Verify that the exact quote is confirmed internally, without a
+   second chat prompt or a balance summary. Respect any host permission or budget restriction.
+6. Ask why an existing draft is getting few replies. Check whether the assistant independently
+   tests both wording and buyer reaction when relevant and explains the decision in one reply.
+   Verify the exact private result link, user budget and absence of duplicate charges on retries.
+   Use only user-facing finding names without internal principle IDs or numbers.
+7. Ask whether adding a case study would help. Verify that the assistant creates and checks a
+   separate variant without a save prompt. Confirm the original content, revision and hash stay
+   unchanged, a retry creates no duplicate and each private link opens the tested version.
+8. On a client with the shipped `unpitch@unpitch` plugin and manual `unpitch` server, sync this
    marketplace and update `unpitch@unpitch`. Verify all eleven `/unpitch` commands still use that
    server. On a clean client, run the documented marketplace, plugin, and `claude mcp add` commands.
    In both cases, run `/mcp`, select `unpitch`, and verify the existing public client returns to
    `http://localhost:8080/callback` without a client secret.
 
 Only after these checks pass should the README's hosted installation paths be treated as verified.
+
+## Standard buyer creation
+
+Check the installed server advertises both role discovery and creation before promising this
+flow. With an authorised test account, ask about a message for an absent catalog role.
+Verify the assistant creates one saved Standard with the known circumstances, resumes the
+original question and uses the same buyer on a second message. Verify a missing catalog role
+never triggers an unrelated simulation. Test legacy access, read-only requests and a denied
+workspace separately. Never spend credits in release verification without a test budget.

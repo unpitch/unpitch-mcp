@@ -120,6 +120,30 @@ try {
 }
 
 expectValidatorFailure(
+  "router requires users to commission every check",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("Run every check needed", "Wait for a command")),
+  /must choose checks from the problem/,
+);
+
+expectValidatorFailure(
+  "QC asks again after the user requested the check",
+  (root) => mutateMirroredSkill(root, "check-outreach", (text) => text.replace("Do not ask for a separate yes per run", "Ask for a second yes")),
+  /must avoid a duplicate approval prompt/,
+);
+
+expectValidatorFailure(
+  "Simulation ignores host controls",
+  (root) => mutateMirroredSkill(root, "simulate-outreach", (text) => text.replace("ask-first preference and host permissions", "current task")),
+  /must respect user and host restrictions/,
+);
+
+expectValidatorFailure(
+  "existing result read silently substitutes another URL",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) => text.replace("use `run.resultUrl` unchanged", "use `document.url` instead")),
+  /must preserve the same run reporting rules/,
+);
+
+expectValidatorFailure(
   "missing standalone command",
   (root) => rmSync(join(root, "plugins/unpitch/commands/quote.md")),
   /missing or unexpected public package file/,
@@ -214,6 +238,47 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
+  "comparison can overwrite an original",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) =>
+    text.replace("Never call `update_document` for a comparison", "Update the original")),
+  /Comparisons must never edit existing drafts/,
+);
+
+expectValidatorFailure(
+  "Simulation loses variant read-back",
+  (root) => mutateMirroredSkill(root, "simulate-outreach", (text) =>
+    text.replace("read back the copy", "guess the copy")),
+  /must preserve the comparison workflow/,
+);
+
+expectValidatorFailure(
+  "manual Simulation loses creation",
+  (root) => mutateAllowedTools(root, (tools) =>
+    tools.filter((tool) => !tool.endsWith("__create_document")), "simulate.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
+  "manual Simulation gains update access",
+  (root) => mutateAllowedTools(root, (tools) =>
+    [...tools, "mcp__unpitch__update_document"], "simulate.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
+  "fallback quietly changes the intended role",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) =>
+    text.replace("Never substitute a similar title", "Use a similar title")),
+  /A different role cannot substitute/,
+);
+
+expectValidatorFailure(
+  "browsing readers gains paid creation",
+  (root) => mutateAllowedTools(root, (tools) => [...tools, "mcp__unpitch__create_standard_persona"], "readers.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
   "quote command gains spend permissions",
   (root) => mutateAllowedTools(root, (tools) => [
     ...tools, "mcp__unpitch__run_simulation",
@@ -267,14 +332,14 @@ expectValidatorFailure(
       mutateAllowedTools(root, (tools) => tools.filter((tool) => !tool.endsWith("__get_workspace_context")), command, ".");
     }
   },
-  /command allowed-tools union must contain the exact 11-tool Unpitch registry/,
+  /command allowed-tools union must contain the exact 13-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
   "incomplete documented tool registry",
   (root) => mutateTextFile(join(root, "docs", "tools.md"), (text) =>
     text.replace(/^\| `search_knowledge`.*\n/m, "")),
-  /docs\/tools\.md registry must contain the exact 12-tool Unpitch registry/,
+  /docs\/tools\.md registry must contain the exact 14-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
@@ -287,7 +352,7 @@ expectValidatorFailure(
       );
     }
   },
-  /use-unpitch tool registry must contain the exact 12-tool Unpitch registry/,
+  /use-unpitch tool registry must contain the exact 14-tool Unpitch registry/,
 );
 
 expectValidatorFailure(

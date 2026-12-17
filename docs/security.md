@@ -22,14 +22,20 @@
 
 ## What the server will and will not do
 
-Claude Code reads context, writes Documents, and spends only on evaluation.
+The assistant can read context, write Documents and spend credits on evaluations and authorised Standard builds.
 
 - Reads are scoped to the authorised workspace: its slug, Knowledge Base excerpts with sources,
   Personas, Documents and run results.
-- Writes are limited to Documents, and every write is revision-checked.
-- Evaluation spends credits only after you confirm a quote in Claude Code, and Simulation is never
-  started without one.
-- The server never writes the Knowledge Base or Personas, never reads another workspace, and never
+- Unpitch can save separate Documents for email comparisons in the selected workspace.
+  It never edits the original during a comparison. Changing an existing Document requires a
+  separate edit request and a revision check. Read-only requests never create copies.
+- An outreach question can require several evaluations. The assistant chooses the checks,
+  respects user limits and host permissions, and handles each server quote for its exact inputs.
+  A price question or a request to read a saved result alone never starts an evaluation.
+- When creation is authorised, an assistant can save a missing Standard Persona from the role
+  catalog. Older connections need updated consent for this permission. Existing readers remain
+  usable. Building a new buyer and simulating that buyer are separate operations.
+- The server never edits existing Personas or the Knowledge Base, never reads another workspace, and never
   exposes internal prompts or raw provider data. Plugin workflows also omit internal principle IDs
   and principle numbers from user-facing results.
 

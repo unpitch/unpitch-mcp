@@ -1,12 +1,12 @@
 interface:
   display_name: "Choose an Unpitch reader"
-  short_description: "List Personas before running a Simulation"
-  default_prompt: "Use $choose-unpitch-reader to show the Unpitch Personas I can simulate against before spending credits."
+  short_description: "Identify the buyers who can act on your offer"
+  default_prompt: "Use $choose-unpitch-reader to show which Unpitch Personas could read my message."
 
 dependencies:
   tools:
     - type: "mcp"
       value: "unpitch"
-      description: "Unpitch workspace, document, Quality Check, and Simulation tools"
+      description: "Unpitch workspace, role catalog and Standard Persona tools"
       transport: "streamable_http"
       url: "https://api.unpitch.ai/mcp"

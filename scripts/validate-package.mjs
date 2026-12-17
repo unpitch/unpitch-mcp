@@ -18,6 +18,8 @@ const commandToolNames = [
   "get_document",
   "search_knowledge",
   "list_personas",
+  "list_persona_roles",
+  "create_standard_persona",
   "get_run",
   "create_document",
   "update_document",
@@ -280,7 +282,6 @@ for (const skillName of expectedSkills) {
 
 const checkSkill = readFileSync(join(hostedRoot, "skills", "check-outreach", "SKILL.md"), "utf8");
 assertTitlePagination(checkSkill, "check-outreach");
-assert.match(checkSkill, /explicit yes tied to that displayed quote/);
 assert.match(checkSkill, /returned run short\s+ID/);
 assert.match(checkSkill, /Never display internal principle IDs/);
 const setupSkill = readFileSync(join(hostedRoot, "skills", "setup-unpitch", "SKILL.md"), "utf8");
@@ -289,7 +290,6 @@ assert.match(setupSkill, /install from the marketplace and prepare or reuse the\
 assert.match(setupSkill, /Do not offer a ZIP or raw command as\s+an alternative setup path/);
 assert.doesNotMatch(setupSkill, /claude mcp add|--client-id/);
 const simulationSkill = readFileSync(join(hostedRoot, "skills", "simulate-outreach", "SKILL.md"), "utf8");
-assert.match(simulationSkill, /One confirmation authorizes one Simulation/);
 assert.match(simulationSkill, /returned run short\s+ID/);
 assert.match(simulationSkill, /Never display internal UUIDs, principle/);
 const generalSkillPath = join(hostedRoot, "skills", "use-unpitch", "SKILL.md");
@@ -317,10 +317,47 @@ assert.match(
   /wait for their choice before writing\./,
   "use-unpitch must wait for a choice before saving without unsupported context",
 );
-assert.match(generalSkill, /only when the user clearly asked to save, create, move,/);
+assert.match(normalizedGeneralSkill, /Changing an existing Document with `update_document` requires an explicit request/);
 assert.match(generalSkill, /exact public short ID, revision, content hash, and update timestamp/);
 assert.match(generalSkill, /Never overwrite through a conflict or create a\s+duplicate/);
-assert.match(generalSkill, /one confirmation for one run/);
+const variantRules = (text) => text.split("## Compare email variants")[1]?.split("## ")[0].trim();
+const variants = variantRules(generalSkill);
+assert.match(variants, /Never call `update_document` for a comparison/, "Comparisons must never edit existing drafts");
+assert.match(variants, /Call `create_document`/, "Comparisons need separate copies");
+for (const path of [
+  "skills/use-unpitch/SKILL.md",
+  "skills/check-outreach/SKILL.md",
+  "skills/simulate-outreach/SKILL.md",
+  "commands/check.md",
+  "commands/simulate.md",
+]) {
+  const source = readFileSync(join(hostedRoot, path), "utf8");
+  assert.equal(variantRules(source), variants, `${path} must preserve the comparison workflow`);
+  const text = source.replace(/\s+/g, " ");
+  if (path.startsWith("skills/")) {
+    assert.match(text, /Run every check needed.*Use both when both matter/, `${path} must choose checks from the problem`);
+  }
+  assert.match(text, /Do not ask for a separate yes per run/, `${path} must avoid a duplicate approval prompt`);
+  assert.match(text, /budget across all checks, ask-first preference and host permissions/, `${path} must respect user and host restrictions`);
+  assert.match(text, /A price inquiry or a result lookup alone never authorizes a run/, `${path} must keep reads free`);
+}
+
+const buyers = (text) => text.split("## Find the buyers for this decision")[1]?.split("## ")[0].trim();
+const buyerRules = buyers(generalSkill);
+assert.match(buyerRules, /Never substitute a similar title/, "A different role cannot substitute for the buyer");
+assert.match(buyerRules, /create_standard_persona[\s\S]*run.result.persona/, "A new buyer needs a completed build");
+for (const path of ["skills/choose-unpitch-reader/SKILL.md", "skills/check-outreach/SKILL.md", "skills/simulate-outreach/SKILL.md", "commands/simulate.md"]) {
+  assert.equal(buyers(readFileSync(join(hostedRoot, path), "utf8")), buyerRules, `${path} must use the same buyer selection rules`);
+}
+
+const reportHeading = "## Report a run\n";
+const report = (text) => text.split(reportHeading)[1]?.split("\n## ")[0].trim();
+const simulationReport = report(simulationSkill);
+assert.ok(simulationReport?.includes("run.result.analysis.answer"), "Simulation needs the saved answer");
+assert.ok(simulationReport.includes("run.resultUrl"), "Simulation needs the optional private link");
+for (const path of ["skills/use-unpitch/SKILL.md", "commands/simulate.md", "commands/results.md", "commands/context.md"]) {
+  assert.equal(report(readFileSync(join(hostedRoot, path), "utf8")), simulationReport, `${path} must preserve the same run reporting rules`);
+}
 assert.match(generalSkill, /Never expose internal UUIDs, principle IDs, principle\s+numbers/);
 
 assertExactToolRegistry(
@@ -354,12 +391,15 @@ const expectedCommandTools = {
     "list_personas",
     "get_run",
   ],
-  "readers.md": ["list_personas"],
+  "readers.md": ["list_personas","list_persona_roles"],
   "simulate.md": [
     "get_workspace_context",
     "list_documents",
     "get_document",
+    "create_document",
     "list_personas",
+    "list_persona_roles",
+    "create_standard_persona",
     "quote_simulation",
     "run_simulation",
     "get_run",

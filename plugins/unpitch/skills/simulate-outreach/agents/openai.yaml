@@ -1,7 +1,7 @@
 interface:
   display_name: "Simulate outreach with Unpitch"
-  short_description: "Quote and run one ICP Simulation"
-  default_prompt: "Use $simulate-outreach to quote and simulate this exact draft against an Unpitch Persona after I approve the spend."
+  short_description: "See how a buyer might read your draft"
+  default_prompt: "Use $simulate-outreach to simulate how this reader would respond to my draft and show the saved assessment."
 
 dependencies:
   tools:
