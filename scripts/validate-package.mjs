@@ -18,6 +18,8 @@ const commandToolNames = [
   "get_document",
   "search_knowledge",
   "list_personas",
+  "list_persona_roles",
+  "create_standard_persona",
   "get_run",
   "create_document",
   "update_document",
@@ -340,6 +342,14 @@ for (const path of [
   assert.match(text, /A price inquiry or a result lookup alone never authorizes a run/, `${path} must keep reads free`);
 }
 
+const buyers = (text) => text.split("## Find the buyers for this decision")[1]?.split("## ")[0].trim();
+const buyerRules = buyers(generalSkill);
+assert.match(buyerRules, /Never substitute a similar title/, "A different role cannot substitute for the buyer");
+assert.match(buyerRules, /create_standard_persona[\s\S]*run.result.persona/, "A new buyer needs a completed build");
+for (const path of ["skills/choose-unpitch-reader/SKILL.md", "skills/check-outreach/SKILL.md", "skills/simulate-outreach/SKILL.md", "commands/simulate.md"]) {
+  assert.equal(buyers(readFileSync(join(hostedRoot, path), "utf8")), buyerRules, `${path} must use the same buyer selection rules`);
+}
+
 const reportHeading = "## Report a run\n";
 const report = (text) => text.split(reportHeading)[1]?.split("\n## ")[0].trim();
 const simulationReport = report(simulationSkill);
@@ -381,13 +391,15 @@ const expectedCommandTools = {
     "list_personas",
     "get_run",
   ],
-  "readers.md": ["list_personas"],
+  "readers.md": ["list_personas","list_persona_roles"],
   "simulate.md": [
     "get_workspace_context",
     "list_documents",
     "get_document",
     "create_document",
     "list_personas",
+    "list_persona_roles",
+    "create_standard_persona",
     "quote_simulation",
     "run_simulation",
     "get_run",

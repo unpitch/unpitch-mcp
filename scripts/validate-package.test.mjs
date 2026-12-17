@@ -266,6 +266,19 @@ expectValidatorFailure(
 );
 
 expectValidatorFailure(
+  "fallback quietly changes the intended role",
+  (root) => mutateMirroredSkill(root, "use-unpitch", (text) =>
+    text.replace("Never substitute a similar title", "Use a similar title")),
+  /A different role cannot substitute/,
+);
+
+expectValidatorFailure(
+  "browsing readers gains paid creation",
+  (root) => mutateAllowedTools(root, (tools) => [...tools, "mcp__unpitch__create_standard_persona"], "readers.md"),
+  /allowed-tools differ from the canonical/,
+);
+
+expectValidatorFailure(
   "quote command gains spend permissions",
   (root) => mutateAllowedTools(root, (tools) => [
     ...tools, "mcp__unpitch__run_simulation",
@@ -319,14 +332,14 @@ expectValidatorFailure(
       mutateAllowedTools(root, (tools) => tools.filter((tool) => !tool.endsWith("__get_workspace_context")), command, ".");
     }
   },
-  /command allowed-tools union must contain the exact 11-tool Unpitch registry/,
+  /command allowed-tools union must contain the exact 13-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
   "incomplete documented tool registry",
   (root) => mutateTextFile(join(root, "docs", "tools.md"), (text) =>
     text.replace(/^\| `search_knowledge`.*\n/m, "")),
-  /docs\/tools\.md registry must contain the exact 12-tool Unpitch registry/,
+  /docs\/tools\.md registry must contain the exact 14-tool Unpitch registry/,
 );
 
 expectValidatorFailure(
@@ -339,7 +352,7 @@ expectValidatorFailure(
       );
     }
   },
-  /use-unpitch tool registry must contain the exact 12-tool Unpitch registry/,
+  /use-unpitch tool registry must contain the exact 14-tool Unpitch registry/,
 );
 
 expectValidatorFailure(

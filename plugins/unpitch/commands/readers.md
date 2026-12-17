@@ -2,6 +2,6 @@
 description: List the Personas you can simulate against before spending on a Simulation
 ---
 
-Call `list_personas` and show me who could read my outreach: each Persona's name, role and whether
-it is standard or supported by research evidence. Keep paging until the list is complete or I stop
-you. Then ask which Persona I want to simulate against; do not start a Simulation from this command.
+Use the verified client only. Page through `list_personas` for saved readers. For missing
+roles use `list_persona_roles` and distinguish available positions from saved readers. Explain
+who could act on the message and why. Browsing alone never creates a Persona or starts a run.

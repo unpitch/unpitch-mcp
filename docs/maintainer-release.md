@@ -118,3 +118,12 @@ Claude Code compatibility check additionally needs one client with the shipped s
    `http://localhost:8080/callback` without a client secret.
 
 Only after these checks pass should the README's hosted installation paths be treated as verified.
+
+## Standard buyer creation
+
+Check the installed server advertises both role discovery and creation before promising this
+flow. With an authorised test account, ask about a message for an absent catalog role.
+Verify the assistant creates one saved Standard with the known circumstances, resumes the
+original question and uses the same buyer on a second message. Verify a missing catalog role
+never triggers an unrelated simulation. Test legacy access, read-only requests and a denied
+workspace separately. Never spend credits in release verification without a test budget.
