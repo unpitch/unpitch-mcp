@@ -7,6 +7,10 @@ description: Check the exact outreach draft when wording, clarity or credibility
 
 Use the selected draft or file as the source of truth. Preserve it when testing alternatives.
 
+If the user has no draft selected or supplied yet, ask them to paste the message and stop before
+calling any tool. A starter or pasted message alone does not authorize saving or running a check.
+If the user simply shares their goal and message, explain the next step and wait for a request.
+
 ## Resolve the draft and Document
 
 Work out what the user needs to decide. Run every check needed to answer that question

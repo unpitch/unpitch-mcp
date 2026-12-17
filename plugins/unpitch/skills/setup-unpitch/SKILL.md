@@ -9,9 +9,23 @@ Account sign-in belongs to the client's native connection flow. This skill check
 it cannot install a connector or create account access. Installing a plugin does not prove a
 connection.
 
-If `get_workspace_context` is available, call it once. On success, say "Connected to [workspace]."
-Use the returned workspace name. Give credit balances, capacity, organisation and reset details
-only if the user asks for them. Do not call writes, evaluations, or any other tool during this check.
+For a named client without a verified `workspaceSlug`, including a pending switch, handle client
+selection first, outside this check. Never read the default or previous workspace instead.
+Search `list_authorized_workspaces` by name across all pages, clarify ambiguous matches and
+stop on failure. Use the unique match's slug for the single context read.
+
+If `get_workspace_context` is available, call it once. Pass the intended client's `workspaceSlug`
+whenever selected. Do not call writes, evaluations, or any other tool during this check.
+
+On success, say "Connected to [workspace]." Use the returned name and the user's language.
+Report available credits and monthly limits only if asked and only as returned. If the user has
+no task yet, add "I can help you see how a buyer might read your outreach before you send it.
+What are you working on?" Skip this for a status-only request. For a known task, name the next
+step using what they already shared.
+
+On `workspace_required`, end the check without claiming success or requesting sign-in.
+If the client is unknown, ask which client to use and stop. Keep the original request for their
+reply. Otherwise continue client selection with the supplied name. Never ask for it twice.
 
 If the tool is missing in ChatGPT or Codex, immediately say: "Unpitch's tools aren't available in
 this chat, so I can't verify the connection yet." Stop. Missing tools do not prove an expired login;
@@ -36,4 +50,4 @@ an alternative setup path.
 
 Never ask for a token, authorization code, client secret or browser callback URL in the conversation.
 Never claim the account is connected until `get_workspace_context` succeeds. An Agency grant follows
-access to active clients. For a request to choose or switch clients, follow `$use-unpitch`.
+access to active clients.

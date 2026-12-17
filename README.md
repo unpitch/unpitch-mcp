@@ -108,7 +108,7 @@ this repository; it does not license the separately hosted Unpitch application o
 - `.agents/plugins/marketplace.json` is the OpenAI marketplace catalog and exposes only the hosted-safe
   plugin.
 
-Run `node scripts/validate-package.mjs` for local structural checks and
-`claude plugin validate --strict .` for Claude's authoritative manifest validation. Run
+Run `node --test scripts/*.test.mjs` for package tests, `node scripts/validate-package.mjs` for
+local structural checks and `claude plugin validate --strict .` for Claude's manifest validation. Run
 `node scripts/build-archives.mjs` to build the ZIP used by publisher tooling and public-directory
 submission after validation.

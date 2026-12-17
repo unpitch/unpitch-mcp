@@ -31,9 +31,9 @@
         ],
         "websiteURL": "https://unpitch.ai",
         "defaultPrompt": [
-          "Check this outreach draft with Unpitch.",
-          "Show me the Unpitch Personas I can simulate against.",
-          "Simulate this exact draft against a selected Unpitch Persona."
+          "I have a message I want to test.",
+          "I know who I’m targeting, but I’m not sure what to say.",
+          "We’re reaching out, but barely getting replies."
         ],
         "logo": "./assets/unpitch-icon.svg",
         "composerIcon": "./assets/unpitch-icon.svg",
