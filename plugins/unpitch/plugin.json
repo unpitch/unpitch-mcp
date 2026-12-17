@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unpitch-hosted",
-  "version": "0.3.8",
+  "version": "0.4.0",
   "description": "Get feedback on your cold emails from simulated buyers before you send.",
   "author": {
     "name": "Unpitch",
