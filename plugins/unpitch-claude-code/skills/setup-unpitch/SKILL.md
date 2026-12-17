@@ -1,13 +1,12 @@
 ---
 name: setup-unpitch
-description: Verify the connected Unpitch workspace without spending credits. Use after installing the plugin or completing account sign-in.
+description: Verify the connected Unpitch workspace without spending credits. Use after adding Unpitch or completing account sign-in.
 ---
 
 # Set up Unpitch
 
-Account sign-in belongs to the client's native connection flow. This skill checks the result;
-it cannot install a connector or create account access. Installing a plugin does not prove a
-connection.
+The client handles sign-in. This skill only checks access. The presence of a plugin or
+connector does not prove a connection.
 
 For a named client without a verified `workspaceSlug`, including a pending switch, handle client
 selection first, outside this check. Never read the default or previous workspace instead.
@@ -32,7 +31,7 @@ this chat, so I can't verify the connection yet." Stop. Missing tools do not pro
 the plugin or client may have failed to load the connection. Do not investigate the client's screen,
 use computer control, invoke plugin-management, search files or settings, research documentation,
 run shell commands, or ask the user to describe buttons. Do not send the user back to this setup
-conversation or recommend reinstalling. Do not announce an investigation before this short result.
+conversation or recommend removing and adding the plugin again. Do not announce an investigation before this short result.
 
 If an available tool returns an authorization error, let the client handle its native sign-in
 prompt. If it supplies a sign-in action, ask the user to complete that action and approve the scope
@@ -44,8 +43,7 @@ only after the user confirms sign-in completed. Stop if that read fails.
 For Claude, the known account connection lives in the plugin's **Connectors** tab or MCP settings.
 For Claude Code, the manual server is named `unpitch`: use `/mcp` for its account sign-in. If that
 server is not configured, guide the user to Unpitch's **Settings > Integrations**, **Set up** for
-Claude Code. Those instructions install from the marketplace and prepare or reuse the
-existing `unpitch` server. Do not offer a ZIP or raw command as
+Claude Code. That flow sets up or reuses the existing `unpitch` server. Do not offer a ZIP or raw command as
 an alternative setup path.
 
 Never ask for a token, authorization code, client secret or browser callback URL in the conversation.

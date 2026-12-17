@@ -26,12 +26,11 @@ results that the plugin returns to Claude.
 - **Persona Simulation** uses Anthropic's Claude Opus 5.5 to simulate the reader's reaction and
   Anthropic's Claude Haiku 5.5 to analyze it. The Unpitch backend calls both models.
 
-This package uses Dynamic Client Registration. Installing it adds the plugin and connector
-definition; it does not prove that an Unpitch account is connected. Claude uses the plugin's connector settings. ChatGPT opens sign-in automatically during
-installation. Complete that sign-in, choose one workspace, and verify with
+The `unpitch-hosted` package uses Dynamic Client Registration. Adding the plugin alone
+does not establish account access. Claude uses the plugin's connector settings. ChatGPT opens
+sign-in automatically during setup. Complete sign-in, choose one workspace and verify with
 `get_workspace_context` before using a write or evaluation tool.
 
-The package identity is `unpitch-hosted`. Installation alone does not establish access.
 If your connection predates Standard Persona creation, approve the updated permissions to
 enable it. Saved readers remain available under your existing access.
 

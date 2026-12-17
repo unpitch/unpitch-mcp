@@ -20,6 +20,6 @@ On `workspace_required`, end the check without claiming success or requesting si
 If the client is unknown, ask which client to use and stop. Keep the original request for their
 reply. Otherwise continue client selection with the supplied name. Never ask for it twice.
 
-If authorization is denied, explain that installing the plugin did not connect the account and
+If authorization is denied, explain that the plugin lacks access to this account and
 invoke the `setup-unpitch` workflow. Do not retry repeatedly or claim a connection that the tool
 did not verify.
