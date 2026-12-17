@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Start from the message, audience or problem the user brings. Keep follow-up work with the selected client.
+- Choose relevant buyers and reuse matching readers. Create missing Standard Personas from
+  catalog roles when the connection permits it.
+- Run the checks needed for advice within the user's instructions and host permissions.
+  Compare separate email drafts without changing the original.
+- Explain the simulated reaction and the reasoning behind the advice. Link to the exact private result.
+
 ## 0.3.8
 
 - Build the Claude and ChatGPT packages from the same commit at the same version.
