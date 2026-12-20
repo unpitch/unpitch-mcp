@@ -1,7 +1,7 @@
 {
   "name": "unpitch-hosted",
   "displayName": "Unpitch",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Make Claude better at outreach. Get feedback on your cold emails from simulated buyers before you send.",
   "author": {
     "name": "Unpitch",

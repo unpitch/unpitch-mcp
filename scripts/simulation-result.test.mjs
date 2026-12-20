@@ -154,6 +154,34 @@ test("comparison copies use fresh identities and leave the original and earlier 
   assert.match(rules, /completed.*resultUrl/);
 });
 
+test("a recommended version has its own Simulation", () => {
+  const rules = comparison(router)?.replace(/\s+/g, " ") ?? "";
+  assert.match(rules, /When a buyer's reaction informs the decision, expect several Simulations/);
+  assert.match(rules, /Recommend only text that reader has read/);
+  assert.match(rules, /edit a version after its last Simulation.*new copy.*same readers before recommending/);
+  assert.match(rules, /by default, within the user's budget and ask-first preference/);
+  assert.match(rules, /cannot run.*last simulated version.*edits the reader has not seen/);
+});
+
+test("figures come only from Unpitch and a Quality Check links the version it checked", () => {
+  const figures = /Give each score exactly as returned.*no measure of improvement.*Never state a percentage, a score change, an average, a reply rate or any other figure Unpitch did not return.*Never build your own report, chart or file of results.*each available `run\.resultUrl`/;
+  for (const variant of ["unpitch", "unpitch-claude-code"]) {
+    for (const entry of [
+      "skills/simulate-outreach/SKILL.md", "skills/use-unpitch/SKILL.md", "skills/check-outreach/SKILL.md",
+      "commands/simulate.md", "commands/results.md", "commands/context.md", "commands/check.md",
+    ]) {
+      const file = `plugins/${variant}/${entry}`;
+      assert.match(read(file).replace(/\s+/g, " "), figures, file);
+    }
+  }
+  assert.match(rules, /quality_check.*findings in order, then apply item 3 to its `run\.resultUrl`/);
+  for (const file of ["skills/check-outreach/SKILL.md", "commands/check.md"]) {
+    const flat = read(root + file).replace(/\s+/g, " ");
+    assert.match(flat, /`run\.resultUrl` unchanged as a private link to the checked version\. If absent, omit the link\. Never construct a URL/, file);
+  }
+  assert.match(read("docs/tools.md"), /completed Quality Check or Simulation may include a private link/);
+});
+
 test("variants are separate from routine edits, read-only requests and price lookups", () => {
   assert.match(comparison(router) ?? "", /read-only.*price.*result lookup/s);
   assert.match(router, /existing\s+Document with `update_document` requires an explicit request/);

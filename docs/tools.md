@@ -16,7 +16,7 @@ call. Inputs are strict and outputs are typed. Short IDs are the public identifi
 | `search_knowledge`      | `query`, optional `limit` (1–20)             | A small set of workspace-scoped Knowledge Base excerpts, each with its source                        | Free |
 | `list_personas`         | optional `limit` (1–50) and page `cursor`    | Personas eligible for Simulation, marked standard or researched                                      | Free |
 | `list_persona_roles` | Optional title or function query, page cursor and limit | Scoped roles, creation permission and current Standard price | Free |
-| `get_run`               | `runShortId`                                 | Evaluation or Standard build state and public result when ready. A completed Simulation may include a private link    | Free |
+| `get_run`               | `runShortId`                                 | Evaluation or Standard build state and public result when ready. A completed Quality Check or Simulation may include a private link    | Free |
 
 ## Write
 
@@ -58,7 +58,8 @@ explain what to keep. Missing or unavailable Analysis leaves the reaction usable
 
 When supplied, `run.resultUrl` is a private link to the tested version and the specific run.
 Use it exactly as returned. It grants no access. Older responses can omit either field.
-Quality Check keeps its own verdict and findings.
+Quality Check keeps its own verdict and findings. A completed Quality Check can carry the same
+private link to the version it checked.
 
 ## What is not here
 
