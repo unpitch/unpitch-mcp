@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Report each score as Unpitch returned it. Leave out percentages, score changes and reports of
+  the assistant's own making.
+- Simulate the version being recommended. Name any edit the reader has not seen.
+- Link a completed Quality Check to the exact version it checked when the server returns the link.
+
 ## 0.4.0
 
 - Start from the message, audience or problem the user brings. Keep follow-up work with the selected client.
